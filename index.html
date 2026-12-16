@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>DeRoute on Mars</title>
 <meta name="claude:search" content="Interactive travel planner demo set on Mars. A planet horizon lights up, then a photo-real Mars you can spin sits under a written trip request. Sending it splits the sentence, a satellite asks 50 booking sites, and 15 options appear in a week of glass columns where 13 go dark with a reason. Two same-price trips remain, each showing its route on the planet. Also called a product demo or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f6eee6;--hot:#ffb27a}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .pin{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .25s}
 .pin>*{position:absolute;opacity:0;transition:opacity .6s}.pin.on u,.pin.on span{opacity:1}.pin em{display:none}
 .pin u{left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30}
-.pin span{font:600 14px/1.15 'Barlow Semi Condensed','DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap;top:-8px;text-shadow:0 0 6px #000,0 1px 3px #000}
+.pin span{font:500 15px/1.2 'DM Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;top:-9px;text-shadow:0 0 6px #000,0 1px 3px #000}
 .pin.l span{right:16px}.pin.r span{left:16px}
 .fin .pin span{top:13px;left:-80px;right:auto;width:160px;text-align:center;white-space:normal}
 #fx{pointer-events:none;z-index:2}.pin{z-index:3}#re,h1{z-index:4}
@@ -43,25 +43,19 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .op.hit{background:#7a1f12;border-color:#ff8f70}.op.hit p{color:#fff}
 .op.yes{background:#f8e7d8;border-color:#fff}.op.yes b{color:#24120a}.op.yes span{color:#5b3a2a}
 #span{position:absolute;left:0;bottom:10px;width:calc(57.14% - 4px);border-radius:12px;background:#f8e7d8;color:#24120a;font-weight:600;font-size:16px;padding:10px 16px;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0 round 12px)}
-#opt{position:absolute;left:max(24px,6vw);top:50%;transform:translateY(-50%);width:min(520px,38vw);visibility:hidden;color:#fff}
-.p4 #opt,.p4 #look{visibility:visible;pointer-events:auto}.why #opt,.why #look{visibility:hidden!important}.why #week{visibility:visible;pointer-events:auto}.p4 #st{visibility:hidden}.why #st{visibility:visible}
-.fl{position:relative;cursor:pointer;border-top:1px solid #ffffff40;padding:22px 0 24px;opacity:0;outline-offset:6px}.fl:last-child{border-bottom:1px solid #ffffff40}
-.fl>*{transition:opacity .35s}.fl:not(.sel) .ln,.fl:not(.sel) .tx{opacity:.5}.fl:hover .ln,.fl:hover .tx{opacity:1}
-.ln svg{display:block;width:100%;height:auto}.ln{margin-bottom:14px}
-.tx{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:16px}.tx b{font:500 34px/1.05 Newsreader,Georgia,serif;letter-spacing:-.015em}.tx em{font:500 34px/1.05 Newsreader,Georgia,serif;font-style:normal}.tx small{grid-column:1/-1;margin-top:5px;font:600 14px/1.3 'Barlow Semi Condensed','DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfc8c2}
-.win{display:grid;grid-template-columns:1.2fr 1fr;gap:3px;overflow:hidden;position:relative}.win.c{grid-template-columns:1fr}.win img{display:block;width:100%;height:100%;object-fit:cover}.win p{margin:0;grid-column:1/-1;font:600 14px/1.3 'Barlow Semi Condensed','DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-top:9px}
-.go2{border:1px solid #fff;background:none;color:#fff;min-height:44px;padding:0 24px;font:600 14px 'Barlow Semi Condensed','DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}.go2:hover{background:#fff;color:#000}
-.days{display:none}
-/* A: two lines, the photos open under the one you point at */
-.vA .fl{display:flex;flex-direction:column}.vA .win{order:3;height:0;opacity:0;transition:height .5s cubic-bezier(.3,.9,.3,1),opacity .4s,margin .5s}.vA .win.c{display:none}.vA .sel .win{height:210px;opacity:1;margin-top:18px}.vA .win{grid-template-rows:minmax(0,1fr) auto}
-.vA .go2{order:4;align-self:flex-start;height:0;min-height:0;padding-block:0;border-color:transparent;opacity:0;overflow:hidden}.vA .sel .go2{height:44px;margin-top:16px;border-color:#fff;opacity:1}
-/* B: the week itself, the stay is the photo */
-.vB{width:min(600px,43vw)!important}.vB .days{display:grid;grid-template-columns:repeat(4,1fr);font:600 14px 'Barlow Semi Condensed','DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:10px}.vB .days i{font-style:normal;border-left:1px solid #ffffff40;padding-left:8px}
-.vB .ln{display:none}.vB .win.c{width:8%;margin-left:33%;height:54px}.vB .win:not(.c){margin:0 6% 0 8%;height:150px;grid-template-rows:100%}.vB .win p{position:absolute;left:12px;bottom:10px;text-shadow:0 1px 6px #000,0 0 2px #000}
-.vB .win{overflow:visible}.vB .fl:last-child .win:before,.vB .fl:last-child .win:after{content:"";position:absolute;top:50%;width:9%;border-top:1.5px solid #fff}.vB .win:before{right:100%}.vB .win:after{left:100%;width:7%!important}.vB .tx{margin-top:14px}.vB .go2{position:absolute;right:0;bottom:24px;opacity:0;pointer-events:none}.vB .tx em{grid-row:1;grid-column:2}.vB .sel .go2{opacity:1;pointer-events:auto}.vB .fl{padding-bottom:24px}.vB .tx small{padding-right:130px;min-height:52px}
-/* C: two windows */
-.vC{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:min(640px,45vw)!important}.vC .fl,.vC .fl:last-child{border:0;padding:0}.vC .win{height:300px;grid-template-columns:1fr;grid-template-rows:100%}.vC .win img+img{position:absolute;inset:0;opacity:0;transition:opacity .6s}.vC .fl:hover .win img+img{opacity:1}.vC .win p{position:absolute;left:12px;right:12px;bottom:10px;text-shadow:0 1px 6px #000,0 0 2px #000}.vC .win{outline:1px solid #ffffff00;transition:outline-color .3s}.vC .sel .win{outline-color:#fff;outline-offset:4px}.vC .ln{margin:18px 0 12px}.vC .tx b,.vC .tx em{font-size:28px}.vC .tx small{min-height:38px}.vC .go2{width:100%;margin-top:8px}.vC .fl:not(.sel) .win{opacity:.6}.vC .fl:hover .win{opacity:1}
-#look{position:absolute;right:20px;bottom:18px;visibility:hidden;display:flex;gap:6px;align-items:center;font-size:14px;color:#b9b4ae}#look span{margin-right:6px}#look button{width:44px;height:44px;background:none;border:1px solid #ffffff55;color:#fff;font:600 15px 'DM Sans',sans-serif;cursor:pointer}#look .on{background:#fff;color:#000}
+#opt{position:absolute;left:max(24px,5vw);top:51%;transform:translateY(-50%);width:min(580px,42vw);visibility:hidden;color:#fff;display:grid;gap:16px}
+.p4 #opt{visibility:visible;pointer-events:auto}.why #opt{visibility:hidden!important}.why #week{visibility:visible;pointer-events:auto}.p4 #st{visibility:hidden}.why #st{visibility:visible}
+.fl{position:relative;cursor:pointer;background:#111110f0;border:1px solid #ffffff30;border-radius:14px;padding:14px 18px 13px;opacity:0;transition:border-color .25s,background .25s}.fl:hover{border-color:#ffffff80}.fl.sel{border-color:#fff;background:#191817f5}
+.hd{display:flex;align-items:center;gap:14px}.hd b{font:600 25px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.01em}.air{flex:1;font-size:15px;color:#d9d3cd}
+.go2{min-height:44px;margin:-6px -6px -6px 0;padding:0 18px;border:1px solid #ffffff66;border-radius:10px;background:none;color:#fff;font:600 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}.sel .go2,.go2:hover{background:#fff;color:#000;border-color:#fff}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tg i{font-style:normal;font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#ffffff1c;color:#eee8e2}
+.sg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:12px}.sg>div>b{display:block;font:600 19px/1.1 'DM Sans',system-ui,sans-serif}.sg small{font-size:14px;color:#bdb6af}.sg>div:last-child{text-align:right}
+.du{display:flex;justify-content:space-between;align-items:center;font-size:13px;line-height:1;color:#bdb6af;margin-bottom:6px}.du svg{color:#8f8983}
+.br{display:flex;gap:4px;align-items:center;height:6px}.br s{flex:1;height:3px;border-radius:2px;background:#fff}.br .gap{width:12%;height:0}.br.st{height:26px}.br.st s{flex:0 0 15%}.br u{display:block}.br.st u{flex:1;height:26px;border-radius:5px;overflow:hidden}.br.st img{width:100%;height:100%;object-fit:cover;object-position:30% 62%;display:block}
+.cd{display:flex;justify-content:space-between;font-size:13px;font-weight:600;line-height:1;margin-top:6px;color:#e9e3dd}
+.bg{position:absolute;left:14px;top:-11px;background:#fff;color:#000;font-weight:600;font-size:13px;line-height:1;padding:5px 10px;border-radius:6px}
+.mo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.9,.3,1),margin .45s}.mo{overflow:hidden;max-height:0;transition:max-height .5s cubic-bezier(.3,.9,.3,1),margin .5s}.sel .mo{max-height:260px;margin-top:14px}
+.ph{display:grid;grid-template-columns:1.2fr 1fr;gap:4px;height:150px;border-radius:8px;overflow:hidden}.ph img{width:100%;height:150px;object-fit:cover;display:block}.mo p{margin:10px 0 0;font-size:15px;line-height:1.4;color:#d9d3cd}.mo p b{color:#fff;font-weight:600}
 #why{position:absolute;left:max(24px,6vw);bottom:20px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
 #next{position:absolute;left:50%;bottom:max(24px,5vh);transform:translate(-50%,16px);opacity:0;visibility:hidden;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:opacity .4s,transform .4s;white-space:nowrap}#next.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}#next:hover{background:#ffe9d6}
 #tip{position:absolute;left:calc(100% + 16px);bottom:10px;background:#fff;color:#111;font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none}
@@ -75,7 +69,7 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 #tip{left:auto;right:4px;bottom:auto;top:calc(100% + 14px)}#tip:before{left:auto;right:18px;top:-5px;margin:0}@keyframes nud{50%{transform:translateY(5px)}}}
 @media(max-width:700px){#sk{right:auto;left:8px}#re{right:8px}#st{font-size:24px;top:9.5%;text-wrap:balance}#chips{top:19%;gap:8px}.chip{font-size:15px;padding:7px 13px 8px;border-radius:15px}
 #week{top:18%;height:auto;grid-template-columns:minmax(0,1fr);gap:5px}.col{flex-direction:row;align-items:stretch;gap:5px;border-radius:12px;border-bottom:1px solid #ffffff2e;padding:4px 5px;min-height:70px}.col h3{width:32px;flex:none;align-self:center;font-size:14px}.op{flex:1;padding:5px 7px}.op b{font-size:13px;display:block}.op b i{float:right}.op span{font-size:13px;white-space:nowrap;overflow:hidden}.op.no span{display:none}.op p{font-size:13px}.op.no p{margin:0}#span{display:none}
-#opt,.vB,.vC{left:16px!important;right:16px;width:auto!important;top:44%;transform:none}.fl{padding:12px 0 13px}.tx b,.tx em{font-size:26px}.ln{margin-bottom:8px}.vA .sel .win{height:128px;margin-top:10px}.vA .sel .go2{margin-top:10px}.vB .win:not(.c){height:84px}.vB .win.c{height:34px}.vB .win p{font-size:13px}.vB .go2{bottom:8px;min-height:40px}.vB .tx small{min-height:26px}.vB .tx{margin-top:8px}.vB .fl:last-child{padding-bottom:34px}.vC{gap:12px}.vC .win{height:150px}.vC .tx b,.vC .tx em{font-size:22px}.vC .ln{margin:10px 0 8px}#why{left:16px;transform:none;bottom:8px;border:0;background:none;text-decoration:underline;padding:0}#look{right:12px;bottom:8px}#look span{display:none}
+#opt{left:12px;right:12px;width:auto;top:43.5%;bottom:52px;transform:none;overflow-y:auto;align-content:start;gap:14px;padding-top:12px}.fl{padding:11px 13px 10px}.hd{gap:10px}.hd b{font-size:21px}.air{font-size:14px;line-height:1.2}.sg{margin-top:9px;gap:12px}.tg{margin-top:6px}.ph,.ph img{height:110px}#why{left:50%;transform:translateX(-50%);bottom:4px;border:0;background:none;text-decoration:underline;padding:0}
 #ask{top:10%}#say{min-height:114px;font-size:16px}form{padding-left:18px}
 .pin span{white-space:normal;width:140px;text-align:center;font-size:13px;top:12px}.pin.l span,.pin.r span{left:-70px;right:auto}}
 @media(prefers-reduced-motion:reduce){.pin.on *{animation-duration:.01s!important;animation-iteration-count:1!important}#say i{animation:none}}
@@ -88,13 +82,15 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 <div class="pin r" id="pc"><em></em><u></u><span>Area 52</span></div>
 <div class="pin l" id="pa"><em></em><u></u><span>The Cafe at the End of the Crater</span></div>
 <div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
-<section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="week"><div id="span">3 sols in Area 52, hotel is free</div></div>
-<div id="opt" class="vA">
-<div class="days" aria-hidden="true"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i></div>
-<article class="fl" tabindex="0"><div class="win c"><img src="cafe.jpg" alt="Small glass cafe on the edge of a giant crater"></div><div class="ln"><svg viewBox="0 0 300 14" aria-hidden="true"><path d="M5 7H295" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="7" r="4" fill="currentColor"/><circle cx="295" cy="7" r="4" fill="currentColor"/></svg></div><div class="tx"><b>Direct</b><em>$420</em><small>0.3 sol</small></div><button type="button" class="go2">Choose</button></article>
-<article class="fl" tabindex="0"><div class="win"><img src="hotel.jpg" alt="Hotel on the edge of a red canyon at dusk"><img src="room.jpg" alt="Hotel room with a canyon view"><p>Complimentary stay, 3 sols. No visa.</p></div><div class="ln"><svg viewBox="0 0 300 14" aria-hidden="true"><path d="M5 7H120M180 7H295" stroke="currentColor" stroke-width="1.5"/><path d="M120 7H180" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="5" cy="7" r="4" fill="currentColor"/><circle cx="295" cy="7" r="4" fill="currentColor"/></svg></div><div class="tx"><b>Area 52</b><em>+$10</em><small>Middle East Mars Airlines</small></div><button type="button" class="go2">Choose</button></article></div>
-<div id="look"><span>Preview only, pick a look</span><button type="button" class="on">A</button><button type="button">B</button><button type="button">C</button></div>
-<button id="next" type="button">Show me the two</button>
+<section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="week"><div id="span">Found by DeRoute: stay 3 sols in Area 52, the hotel is free</div></div>
+<div id="opt"><article class="fl" tabindex="0"><div class="hd"><b>$420</b><span class="air">National Mars Airlines</span><button type="button" class="go2">Select</button></div>
+<div class="tg"><i>Direct</i><i>Bag included</i></div>
+<div class="sg"><div><b>10:00</b><small>Tue</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>0.3 sol</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br"><s></s></div><div class="cd"><span>HCA</span><span>CAF</span></div></div><div><b>18:00</b><small>Tue</small></div></div></article><article class="fl" tabindex="0"><div class="hd"><b>$430</b><span class="air">Middle East Mars Airlines</span><button type="button" class="go2">Select</button></div>
+<div class="tg"><i>1 stop in Area 52</i><i>Bag included</i></div>
+<div class="sg"><div><b>09:30</b><small>Mon</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>0.5 sol</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br"><s></s><u class="gap"></u><s></s></div><div class="cd"><span>HCA</span><span>A52</span><span>CAF</span></div></div><div><b>21:30</b><small>Mon</small></div></div></article><article class="fl mine" tabindex="0"><span class="bg">Found by DeRoute</span><div class="hd"><b>$430</b><span class="air">Middle East Mars Airlines</span><button type="button" class="go2">Select</button></div>
+<div class="tg"><i>Free hotel, 3 sols</i><i>No visa</i><i>Same price</i></div>
+<div class="sg"><div><b>09:30</b><small>Mon</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>3.4 sols</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br st"><s></s><u><img src="hotel.jpg" alt=""></u><s></s></div><div class="cd"><span>HCA</span><span>A52, 3 sols</span><span>CAF</span></div></div><div><b>18:00</b><small>Thu</small></div></div><div class="mo"><div class="ph"><img src="hotel.jpg" alt="Hotel on the edge of a red canyon at dusk"><img src="room.jpg" alt="Hotel room with a canyon view"></div><p><b>None of the 50 servers showed this.</b> The airline has a stopover programme. DeRoute found it for you.</p></div></article></div>
+<button id="next" type="button">Show my options</button>
 <button id="why" type="button">Why not the other 13?</button></section>
 <button id="re" type="button">Replay</button><button id="sk" type="button" hidden>Skip</button><p id="no" role="status"></p>
 <script>{
@@ -164,18 +160,17 @@ const fx=$('fx'),g=fx.getContext('2d');
 const proj=(v,W,H,R,cy)=>{const c=Math.cos(rot),n=Math.sin(rot),x=v[0]*c-v[2]*n,z=v[0]*n+v[2]*c,Y=Math.cos(tilt)*v[1]-Math.sin(tilt)*z,q=Math.sin(tilt)*v[1]+Math.cos(tilt)*z;return[W/2+(CX+x*R)*H,H/2-(cy+Y*R)*H,q>.02||x*x+Y*Y>1]};
 // a trajectory: hairline arc over the planet, a point of light, and numbers like on a launch broadcast
 const spark=(x,y,k,al=1)=>{const q=g.createRadialGradient(x,y,0,x,y,11*k);q.addColorStop(0,'rgba(255,255,255,.9)');q.addColorStop(.25,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(255,255,255,0)');g.globalAlpha=al;g.fillStyle=q;g.fillRect(x-11*k,y-11*k,22*k,22*k);g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.1*k,0,7);g.fill()};
-const over=(a,b,k,h)=>{const o=Math.acos(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]),u=Math.sin((1-k)*o)/Math.sin(o),v=Math.sin(k*o)/Math.sin(o),m=1+h*Math.sin(Math.PI*k);return[(a[0]*u+b[0]*v)*m,(a[1]*u+b[1]*v)*m,(a[2]*u+b[2]*v)*m]};
 const LOOP=9.5;
 const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;
- const N=90,T=o2.once?t:t%LOOP,D=o2.d||6.5,k=ease(seg(T,.5,D)),out=o2.once?1:1-seg(T,LOOP-.9,LOOP),h=.17;
- const pt=q=>proj(over(from,to,q,h),W,H,R,cy),pts=[];for(let i=0;i<=N;i++)pts.push(pt(i/N));
+ const N=90,T=o2.once?t:t%LOOP,D=o2.d||6.5,k=ease(seg(T,.5,D)),out=o2.once?1:1-seg(T,LOOP-.9,LOOP);
+ const E=proj(from,W,H,R,cy),F=proj(to,W,H,R,cy);if(!E[2]||!F[2])return;const hi=Math.min(R*H*.85,Math.hypot(F[0]-E[0],F[1]-E[1])*.74);
+ const pt=q=>{const w=1-q,u=.06*q*w*w+2.94*q*q*w+q**3;return[mix(E[0],F[0],u),mix(E[1],F[1],u)-3*q*w*hi,true]},pts=[];for(let i=0;i<=N;i++)pts.push(pt(i/N));
  g.lineCap='butt';g.lineJoin='round';const line=(a,b,w,f)=>{for(let i=Math.floor(a*N);i<b*N;i++){const A=pts[i],B=i+1>b*N?pt(b):pts[i+1];if(!A||!B||!A[2]||!B[2])continue;g.globalAlpha=f((i+1)/N);g.lineWidth=w;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke()}};
  g.strokeStyle='#fff';line(0,seg(t,0,1),1,()=>.3*al);line(0,k,1.6,q=>al*out*(.45+.55*Math.max(0,1-(k-q)*3.2)));
  const c=pt(k);if(c[2]&&k<1)spark(c[0],c[1],1,al*out*seg(T,.3,.6));
  if(W>=1000&&!o2.once){const a=al*out*seg(T,.4,.9),X=W/2+R*H+70,Y=H/2-cy*H-20,sp=Math.sin(Math.PI*Math.min(1,k*1.02))**.6,rows=[['Time','T+00:'+String(Math.floor(k*42)).padStart(2,'0')+':'+String(Math.floor(k*2520)%60).padStart(2,'0')],['Speed',Math.round(sp*12640).toLocaleString('en-US')+' km/h'],['Altitude',Math.round(Math.sin(Math.PI*k)*184)+' km']];
-  g.textAlign='left';rows.forEach(([n,v],i)=>{const y=Y+i*50;g.globalAlpha=a*.6;g.fillStyle='#fff';g.font='600 13px "Barlow Semi Condensed",sans-serif';g.fillText(n.toUpperCase(),X,y);g.globalAlpha=a;g.font='600 22px "Barlow Semi Condensed",sans-serif';g.fillText(v,X,y+22)})}
+  g.textAlign='left';rows.forEach(([n,v],i)=>{const y=Y+i*50;g.globalAlpha=a*.6;g.fillStyle='#fff';g.font='500 14px "DM Sans",system-ui,sans-serif';g.fillText(n,X,y);g.globalAlpha=a;g.font='600 22px "DM Sans",system-ui,sans-serif';g.fillText(v,X,y+22)})}
  g.globalAlpha=1};
-if(document.fonts)document.fonts.load('600 17px "Barlow Semi Condensed"');
 // the week: day, time, price, length, why it is out ('' stays)
 const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],opts=[[0,'04:05',390,'0.3 sol, direct','Leaves at 4 am'],[0,'09:30',430,'Via Area 52',''],[0,'10:20',310,'1.3 sols, 3 stops','3 layovers'],[1,'08:30',980,'0.3 sol, direct','Double the price'],[1,'10:00',420,'0.3 sol, direct',''],[2,'09:00',340,'0.3 sol, direct','No bag included'],[2,'12:15',360,'0.9 sol, 1 stop','Half a sol on a plastic chair'],[3,'07:10',299,'0.3 sol, direct','$180 of hidden fees'],[3,'21:00',365,'0.3 sol, direct','You land in the dark'],[4,'13:45',415,'0.3 sol, direct','Middle seats only'],[4,'18:30',405,'0.8 sol, 1 stop','Long and not fun'],[5,'06:50',380,'0.4 sol, 1 stop','40 min to change ships'],[5,'15:00',610,'0.3 sol, direct','Dust storm that day'],[6,'16:00',350,'1.1 sols, 2 stops','Change spaceports twice'],[6,'23:20',455,'0.3 sol, direct','Lands after your week']];
 $('week').insertAdjacentHTML('afterbegin',wk.map((d,i)=>`<div class="col"><h3>${d}</h3>${opts.filter(o=>o[0]===i).map(o=>`<div class="op">${o[4]?`<p>${o[4]}</p>`:''}<b>${o[1]}<i style="font-style:normal">$${o[2]}</i></b><span>${o[3]}</span></div>`).join('')}</div>`).join(''));
@@ -183,7 +178,7 @@ $('chips').innerHTML=[['From',A0],['To',B0],['When','Next week'],['Mood','Fun']]
 const chips=[...document.querySelectorAll('.chip')],cols=[...document.querySelectorAll('.col')],ops=[...document.querySelectorAll('.op')],big=[...document.querySelectorAll('.fl')];
 // seconds after the click
 const LINE='We tried 50 servers to find you the best option';
-const Tsat=3.1,Task=4.3,Tweek=10,Tfly=10.8,Tcut=14,GAP=.4,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Thold=Tspan+1.8,Tmap=Thold+.1;
+const Tsat=3.1,Task=4.3,Tweek=7.6,Tfly=8.3,Tcut=11.3,GAP=.4,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Thold=Tspan+1.8,Tmap=Thold+.1;
 const sites=[...Array(50)].map((_,i)=>({x:((i*.618034+.11)%1-.5)*.94,d:.014+.15*((i*.7548777+.3)%1)**1.5,o:i/50,l:[...Array(6)].map((_,j)=>[((i*7+j*13)%17/17-.5)*15,((i*5+j*11)%13/13-.5)*5,.7+((i+j*3)%5)/6])}));
 let waiting=false,goOn=false,p0=0,cutN=0,step=0,sel=0,selT=0,picked=false,fin=false,sky=0;
 const mid2=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
@@ -205,12 +200,12 @@ const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
  // sites
  const XY=sites.map(s=>{const x=s.x*W/H,y=top-R+Math.sqrt(Math.max(0,R*R-x*x))-s.d;return[W/2+x*H,H/2-y*H]});
  const sx=p<Tsat+1.3?mix(-.15*W,W*.5,ease(seg(p,Tsat,Tsat+1.3))):mix(W*.5,W*1.2,ease(seg(p,Tweek-.5,Tweek+1.1))),sy=H*(small?.46:.43)-H*.16*ease(seg(p,Tweek-.5,Tweek+1.1))+3*Math.sin(p*1.6);
- if(p>2.4&&dim>0)sites.forEach((s,i)=>{const[x,y]=XY[i],t1=Task+.6+s.o*3.3,on=seg(p,t1,t1+.25),k=.7+s.d*5;
+ if(p>2.4&&dim>0)sites.forEach((s,i)=>{const[x,y]=XY[i],t1=Task+.4+s.o*1.9,on=seg(p,t1,t1+.25),k=.7+s.d*5;
   if(on>0){const r2=11*k*(1+.8*(1-seg(p,t1,t1+.9))),q=g.createRadialGradient(x,y,0,x,y,r2);q.addColorStop(0,'rgba(255,214,150,.85)');q.addColorStop(1,'rgba(255,150,70,0)');g.globalAlpha=on*dim*.8;g.fillStyle=q;g.fillRect(x-r2,y-r2,r2*2,r2*2)}
   g.fillStyle=on>0?'#fff1d6':'#d7a68c';for(const[a,b,c]of s.l){g.globalAlpha=dim*seg(p,2.4,3.4)*(on>0?.95:.4);g.beginPath();g.arc(x+a*k,y+b*k,c*k,0,7);g.fill()}
-  const bm=seg(p,t1-.5,t1)*(1-seg(p,t1+1,t1+2.4));if(bm>0){const ex=mix(sx,x,bm<1&&p<t1?seg(p,t1-.5,t1):1),ey=mix(sy+10,y,p<t1?seg(p,t1-.5,t1):1);g.globalAlpha=.55*bm;g.strokeStyle='#ffe6c4';g.lineWidth=1;g.beginPath();g.moveTo(sx,sy+10);g.lineTo(ex,ey);g.stroke()}});
+  const bm=seg(p,t1-.5,t1)*(1-seg(p,t1+.7,t1+1.6));if(bm>0){const ex=mix(sx,x,bm<1&&p<t1?seg(p,t1-.5,t1):1),ey=mix(sy+10,y,p<t1?seg(p,t1-.5,t1):1);g.globalAlpha=.55*bm;g.strokeStyle='#ffe6c4';g.lineWidth=1;g.beginPath();g.moveTo(sx,sy+10);g.lineTo(ex,ey);g.stroke()}});
  // the request goes up to the satellite
- const li=seg(p,Task-.5,Task)*(1-seg(p,Task+3.9,Task+4.6));if(li>0)chips.forEach((c,i)=>{const b=c.getBoundingClientRect(),x=b.left+b.width/2,y=b.bottom+4;g.globalAlpha=.6*li;g.strokeStyle='#fff';g.lineWidth=1;g.setLineDash([2,5]);g.beginPath();g.moveTo(x,y);g.lineTo(sx,sy-8);g.stroke();g.setLineDash([]);const k=(p*1.3+i*.25)%1;g.globalAlpha=li;g.fillStyle='#fff';g.beginPath();g.arc(mix(x,sx,k),mix(y,sy-8,k),2.6,0,7);g.fill()});
+ const li=seg(p,Task-.5,Task)*(1-seg(p,Task+2.4,Task+3));if(li>0)chips.forEach((c,i)=>{const b=c.getBoundingClientRect(),x=b.left+b.width/2,y=b.bottom+4;g.globalAlpha=.6*li;g.strokeStyle='#fff';g.lineWidth=1;g.setLineDash([2,5]);g.beginPath();g.moveTo(x,y);g.lineTo(sx,sy-8);g.stroke();g.setLineDash([]);const k=(p*1.3+i*.25)%1;g.globalAlpha=li;g.fillStyle='#fff';g.beginPath();g.arc(mix(x,sx,k),mix(y,sy-8,k),2.6,0,7);g.fill()});
  g.globalAlpha=1;if(p>Tsat&&p<Tweek+1.1)satellite(sx,sy,small?.62:1);
  // the week opens
  if(step<1&&p>=Tweek){step=1;P0.classList.add('wk');cols.forEach((c,i)=>c.animate([{opacity:0,transform:'scaleY(.05)'},{opacity:1,transform:'none'}],{duration:calm?1:700,delay:calm?0:i*70,fill:'both',easing:'cubic-bezier(.2,.9,.3,1)'}));
@@ -224,7 +219,7 @@ const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
  while(cutN<cuts.length&&p>=Tcut+cutN*GAP){const c=ops[cuts[cutN++]];c.classList.add('no','hit');setTimeout(()=>c.classList.remove('hit'),calm?0:900)}
  if(step<2&&p>=Tspan){step=2;ops[1].classList.add('yes');ops[4].classList.add('yes');$('span').animate([{clipPath:'inset(0 100% 0 0 round 12px)'},{clipPath:'inset(0 0% 0 0 round 12px)'}],{duration:calm?1:1000,delay:calm?0:500,fill:'both',easing:'cubic-bezier(.5,0,.2,1)'})}
  if(step<3&&p>=Tmap){step=3;P0.classList.remove('wk');P0.classList.add('p4');document.body.classList.add('fin');$('sk').hidden=true;sel=-1;big.forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:calm?1:700,delay:calm?0:1300+i*220,fill:'both',easing:'ease-out'}))}
- if(step>=3&&!picked){if(sel<0&&p>Tmap+2.4)choose(0);else if(sel===0&&p>Tmap+7.5)choose(1)}
+ if(step>=3&&!picked){if(sel<0&&p>Tmap+2.4)choose(0);else if(sel===0&&p>Tmap+5.8)choose(1);else if(sel===1&&p>Tmap+10.4)choose(2)}
  if(!fin&&p>=Tmap+1.9){fin=true}};
 const hint=x=>{$('no').textContent=x;$('no').classList.add('on')};
 let t0=0,ready=false;
@@ -253,7 +248,7 @@ function frame(now){
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||sel<1)$('pc').style.opacity=0;
  flight(t-11.5,W,H,R,top-R,t>11.5?1-seg(p,0,.3):0);
- if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:2.6}),flight(f-2.4,W,H,R,top-R,1,S52,Q,{once:1,d:2.6})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:3})}}
+ if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:2.6}),flight(f-(sel>1?3.6:2.4),W,H,R,top-R,1,S52,Q,{once:1,d:2.6})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:3})}}
  if(t>12&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
 }
 const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
@@ -261,9 +256,8 @@ const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=s
  t0=performance.now();free=held=false;tilt=.1;vx=vy=0;$('no').textContent='';$('no').classList.remove('on')};
 $('re').onclick=go;$('next').onclick=()=>{goOn=true;waiting=false;$('next').classList.remove('on')};
 $('sk').onclick=()=>{$('sk').hidden=true;p0=Math.min(p0,performance.now()-(Thold-.05)*1000);for(const c of[...chips,...cols,...ops])c.getAnimations().forEach(a=>a.finish())};
-big.forEach((b,i)=>{const f=()=>{picked=true;if(sel!==i)choose(i)};b.onpointerenter=e=>{if(e.pointerType==='mouse'&&fin)f()};b.onfocus=()=>{if(fin&&b.matches(':focus-visible'))f()};b.onclick=e=>{f();if(e.target.closest('button'))hint('Next page: the last popup')}});
-const lks=[...$('look').querySelectorAll('button')];lks.forEach(b=>b.onclick=()=>{lks.forEach(x=>x.classList.toggle('on',x===b));$('opt').className='v'+b.textContent});
-$('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to the two trips':'Why not the other 13?';if(!w&&sel>=0)choose(sel)};
+big.forEach((b,i)=>{const f=()=>{picked=true;if(sel!==i)choose(i)};b.onclick=e=>{f();if(e.target.closest('button'))hint('Next page: the last popup')};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f()}}});
+$('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to my options':'Why not the other 13?';if(!w&&sel>=0)choose(sel)};
 $('f').onsubmit=e=>{e.preventDefault();plan()};
 let px=0,py=0,pt=0;
 cv.onpointerdown=e=>{if(p0&&!fin||(performance.now()-t0)/1000<7&&!calm)return;held=free=true;vx=vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('no').classList.remove('on')};
