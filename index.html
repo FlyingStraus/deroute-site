@@ -33,21 +33,21 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fs=`precision highp float;
 uniform vec2 res,c;uniform float R,rot,day,glow,gh,t;uniform sampler2D map;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float h(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 vec3 sky(float x){
  vec3 a=vec3(.80,.17,.05),b=vec3(.97,.50,.17),d=vec3(.80,.60,.62),e=vec3(.42,.52,.80),f=vec3(.10,.22,.42);
  vec3 o=mix(a,b,smoothstep(0.,.07,x));o=mix(o,d,smoothstep(.07,.20,x));o=mix(o,e,smoothstep(.18,.40,x));
  o=mix(o,f,smoothstep(.40,.74,x));return mix(o,vec3(0.),smoothstep(.70,1.12,x));}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*res)/res.y,q=(p-c)/R;float r=length(q);
- vec3 l=normalize(vec3(-.55,.62,.56)),o=vec3(0.);
+ vec3 l=normalize(vec3(-.50,.52,.72)),o=vec3(0.);
  float d=(r-1.)*R;
  if(r<1.){
   vec3 n=vec3(q,sqrt(1.-r*r)),m=n;float a=.12;m.yz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.yz;
   vec2 uv=vec2(fract((atan(m.x,m.z)+rot)/6.28318+.5),.5-asin(clamp(m.y,-1.,1.))/3.14159);
   vec3 k=texture2D(map,uv).rgb;k=pow(k,vec3(1.35))*vec3(1.25,1.02,.9);
   float s=max(dot(n,l),0.);
-  o=k*(.018+1.35*smoothstep(0.,1.,s))*day;
+  o=k*(.045+1.3*smoothstep(0.,1.,s))*day;
   float rim=pow(1.-n.z,3.2);
   o+=vec3(.95,.46,.22)*rim*.55*smoothstep(-.1,.8,dot(n,l))*day;
   o+=vec3(.85,.20,.05)*exp(d/(gh*.035))*.75*glow*mix(1.,smoothstep(-.3,.8,dot(normalize(q),l.xy)),day);
@@ -55,8 +55,9 @@ void main(){
   float side=mix(1.,smoothstep(-.55,.9,dot(normalize(q),normalize(l.xy))),day);
   float w=mix(exp(-p.x*p.x*.35),1.,day);
   o=sky(d/(gh*mix(1.,w,.35)))*glow*side*w;
-  vec2 g=floor(gl_FragCoord.xy/2.2);float st=step(.9988,h(g));
-  o+=st*h(g+7.)*day*.75*smoothstep(gh*.5,gh*1.6,d);
+  vec2 g=gl_FragCoord.xy/res.y*26.,e=floor(g);vec2 w2=vec2(h(e+3.1),h(e+17.7))*.8+.1;float b=h(e+41.3);
+  float st=step(.45,b)*smoothstep(.035+.045*b*b,.0,length(fract(g)-w2));
+  o+=st*(.15+.8*b*b*b)*day*smoothstep(gh*.5,gh*2.,d);
  }
  o+=(h(gl_FragCoord.xy*.71+fract(t)*91.7)-.5)*mix(.085,.05,day)*(.35+glow*.65);
  gl_FragColor=vec4(o,1.);}`;
@@ -76,11 +77,11 @@ function frame(now){
  const t=calm?20:(now-t0)/1000,W=innerWidth,H=innerHeight,A=W/H,D=Math.min(devicePixelRatio||1,1.75);
  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
  gl.viewport(0,0,cv.width,cv.height);
- const z=ease(seg(t,3.6,7)),R1=Math.min(.37,.46*A),y1=A<.8?.10:.055;
- const R=Math.exp(mix(Math.log(Math.max(2.6,1.5*A)),Math.log(R1),z)),top=mix(-.045,y1+R1,z);
+ const z=ease(seg(t,3.6,7)),R1=Math.min(.355,.46*A),y1=A<.8?.085:-.015;
+ const R=Math.exp(mix(Math.log(Math.max(3.1,1.8*A)),Math.log(R1),z)),top=mix(-.045,y1+R1,z);
  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,0,top-R);gl.uniform1f(U.R,R);
  gl.uniform1f(U.rot,-1.2+(calm?0:now*.00006));gl.uniform1f(U.day,seg(t,4.2,6.6));
- gl.uniform1f(U.glow,ease(seg(t,.4,2.6)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.4,3))),.055,z));gl.uniform1f(U.t,calm?0:t);
+ gl.uniform1f(U.glow,ease(seg(t,.4,2.6)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.4,3))),.036,z));gl.uniform1f(U.t,calm?0:t);
  gl.drawArrays(gl.TRIANGLES,0,3);
  const b=$('t'),s=mix(1,A<.8?.62:.42,z),y=mix(.5*H+.045*H,Math.max(46,H*.075),z);
  b.style.opacity=ease(seg(t,1.5,2.8));b.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${s})`;
