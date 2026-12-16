@@ -71,7 +71,7 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 <div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
 <section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="days"></div><div id="town"></div><div id="tix"></div>
 <div id="two"><article class="trip"><h3>Fly direct</h3><div class="way"><span>Hotel California</span><span>The Cafe</span></div><ul><li>Tuesday 10:00, 8 hours</li><li>Bag included</li><li>You land, you eat</li></ul><footer><b>$420</b><button type="button">Choose</button></footer></article>
-<article class="trip fun"><h3>Stop in Area 52</h3><div class="way"><span>Hotel California</span><span>Area 52</span><span>The Cafe</span></div><ul><li>Monday to Thursday, 3 days of holiday on the way</li><li>Hotel in Area 52 is free</li><li>Same price as flying direct</li></ul><footer><b>$420</b><button type="button">Choose</button></footer></article></div></section>
+<article class="trip fun"><h3>Stop in Area 52</h3><div class="way"><span>Hotel California</span><span>Area 52</span><span>The Cafe</span></div><ul><li>Monday to Thursday, 3 days off on the way</li><li>Hotel in Area 52 is free</li><li>Same price as flying direct</li></ul><footer><b>$420</b><button type="button">Choose</button></footer></article></div></section>
 <button id="re" type="button">Replay</button><button id="sk" type="button" hidden>Skip</button><p id="no" role="status"></p>
 <script>{
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false});gl.getExtension('OES_standard_derivatives');const an=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -150,7 +150,7 @@ const ship=(x,y,a,n,fire=0,heat=0,al=1)=>{g.save();g.globalAlpha=al;g.translate(
 const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
 // one hop, drawn like a launch diagram: up, over, belly first, flip, burn, land. u along the ground, v height
 const hop=k=>{const q=1-k;return[3.2*q*k*k+k**3,2.9*q*q*k+3.9*q*k*k]},LOOP=11.4;
-const marks=[[.04,1,64,.5,'Launch',''],[.3,1,-8,2.6,'Ascent',''],[.63,-1,-74,4.6,'Belly first','The air slows it down'],[.80,-1,-38,6.2,'Flip maneuver','Nose up, engines light'],[.95,-1,74,7.7,'Landing burn','One soft touchdown']];
+const marks=[[.04,1,64,.5,'Launch',''],[.3,1,-8,2.6,'Ascent',''],[.63,-1,-92,4.6,'Belly first','The air slows it down'],[.80,-1,-30,6.2,'Flip maneuver','Nose up, engines light'],[.95,-1,74,7.7,'Landing burn','One soft touchdown']];
 if(document.fonts)document.fonts.load('600 17px "Barlow Semi Condensed"');
 const flight=(t,W,H,R,cy,al)=>{if(al<=0)return;const A=arc(0,W,H,R,cy),B=arc(1,W,H,R,cy);if(!A[2]||!B[2])return;
  const hi=Math.min(R*H*.66,Math.hypot(B[0]-A[0],B[1]-A[1])*.74),at=k=>{const[u,v]=hop(k);return[mix(A[0],B[0],u),mix(A[1],B[1],u)-v*hi]};
@@ -214,7 +214,7 @@ const plan=()=>{if(p0)return;$('sk').hidden=false;free=held=false;tilt=.1;rot=ho
 const work=(p,W,H,dt)=>{
  $('plan').classList.toggle('up',p>1.7);if(p>.6)say(p<2.1?'Reading your trip':p<3.7?'Checking all 7 days':p<T3?'Asking 5 booking sites':p<T4?'15 options found':p<T5?'Cutting the bad ones':'2 worth your time');
  if(calm){pick(p,W,H);return}
- const gone=seg(p,T3-.4,T3+.3);if(gone<1)bots.forEach((b,i)=>{const q=p-3.6-i*.34;if(q<0)return;const T=4.4,n=Math.floor(q/T),k=(q%T)/T,di=(n*3+i*2)%7,d=low(days[di]),e=blds[i].getBoundingClientRect(),y=e.top-(W<700?40:68),up=k>.58;
+ const gone=seg(p,T3-.4,T3+.3);if(gone<1)bots.forEach((b,i)=>{const q=p-3.6-i*.34;if(q<0)return;const T=4.4,n=Math.floor(q/T),k=(q%T)/T,di=(n*3+i*2)%7,d=low(days[di]),e=blds[i].getBoundingClientRect(),y=e.top-(W<700?78:[96,140,122,118,126][i]),up=k>.58;
   const f=k<.4?ease(k/.4):k<.58?1:1-ease((k-.58)/.42),d2=up?low(days[((n+1)*3+i*2)%7]):d,bend=(i-2)*W*.03+(up?1:-1)*W*.05;
   const x=mix(d2[0],e.left,f)+bend*Math.sin(Math.PI*f),yy=mix(d2[1],y,f);
   if(b.n!==n&&k<.1){b.n=n;days[di].classList.add('hit');setTimeout(()=>days[di].classList.remove('hit'),420)}
