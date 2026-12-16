@@ -73,15 +73,14 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 #why{position:absolute;right:20px;bottom:18px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
 #next{position:absolute;left:50%;bottom:max(24px,5vh);transform:translate(-50%,16px);opacity:0;visibility:hidden;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:opacity .4s,transform .4s;white-space:nowrap}#next.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}#next:hover{background:#ffe9d6}
 .pin.l{text-align:right}.fin .pin{text-align:center}
-#tip{position:absolute;left:calc(100% + 16px);bottom:10px;background:#fff;color:#111;font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none}
-#tip:before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;transform:rotate(45deg);border-radius:2px}
-form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animation:nud 1.4s .8s ease-in-out infinite}form.rdy #go{animation:pl 1.8s .5s infinite}
-@keyframes nud{50%{transform:translateX(6px)}}@keyframes pl{0%{box-shadow:0 0 0 0 #ffffff80}70%,100%{box-shadow:0 0 0 16px #ffffff00}}
+#tip{position:absolute;left:calc(100% + 16px);bottom:17px;color:#fff;font-weight:500;font-size:16px;line-height:26px;white-space:nowrap;opacity:0;pointer-events:none}
+form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s}form.rdy #go{animation:pl 1.8s .5s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #ffffff80}70%,100%{box-shadow:0 0 0 16px #ffffff00}}
 #say span,#say b{transition:opacity .4s}.sp #say .d{opacity:.22}
 #re,#sk{z-index:5}#sk{position:fixed;right:84px;top:16px;background:none;color:#d8cdc3;border:0;font:500 14px 'DM Sans',system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}#sk[hidden]{display:none}
 #no{position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:#c9b8ab;margin:0;padding:0 16px;opacity:0;transition:opacity .6s;pointer-events:none}#no.on{opacity:1}#plan.on~#no{color:#fff;text-shadow:0 1px 8px #000,0 0 3px #000;z-index:3}
 @media(max-width:1100px){
-#tip{left:auto;right:4px;bottom:auto;top:calc(100% + 14px)}#tip:before{left:auto;right:18px;top:-5px;margin:0}@keyframes nud{50%{transform:translateY(5px)}}}
+#tip{left:auto;right:6px;bottom:auto;top:calc(100% + 8px);text-shadow:0 1px 6px #000}}
 @media(max-width:700px){#sk{right:auto;left:8px}#re{right:8px}#st{font-size:24px;top:9.5%;text-wrap:balance}#chips{top:19%;gap:8px}.chip{font-size:15px;padding:7px 13px 8px;border-radius:15px}
 #week{top:18%;height:auto;grid-template-columns:minmax(0,1fr);gap:5px}.col{flex-direction:row;align-items:stretch;gap:5px;border-radius:12px;border-bottom:1px solid #ffffff2e;padding:4px 5px;min-height:70px}.col h3{width:32px;flex:none;align-self:center;font-size:14px}.op{flex:1;padding:5px 7px}.op b{font-size:13px;display:block}.op b i{float:right}.op span{font-size:13px;white-space:nowrap;overflow:hidden}.op.no span{display:none}.op p{font-size:13px}.op.no p{margin:0}#span{display:none}
 #opt{left:12px;right:12px;width:auto;top:43.5%;bottom:52px;transform:none;overflow-y:auto;align-content:start;gap:14px;padding-top:12px}.fl{padding:11px 13px 10px}.hd{gap:10px}.hd b{font-size:21px}.air{font-size:14px;line-height:1.2}.sg{margin-top:9px;gap:12px}.tg{margin-top:6px}.ph,.ph img{height:110px}#pop{width:calc(100vw - 24px);max-height:calc(100vh - 24px)}#pop[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}#pi{height:150px;min-height:0}.pb{padding:24px 22px 18px}#pop h2{font-size:36px;margin:0 0 14px}#pop .lead{font-size:21px}#pop .wl{font-size:18px;margin-top:18px}.pt{padding-top:20px;gap:0 22px}.pt span{flex:1 1 100%}#px{background:#000a;border-radius:10px}#why{right:auto;left:50%;transform:translateX(-50%);bottom:4px;border:0;background:none;text-decoration:underline;padding:0}
@@ -93,7 +92,7 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 <canvas id="fx" aria-hidden="true"></canvas>
 <h1 id="t">DeRoute</h1>
 <div id="ask"><h2>Where do you want to go today?</h2>
-<form id="f"><p id="say"></p><button id="go" aria-label="Plan it" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button><span id="tip" aria-hidden="true">Click here</span></form></div>
+<form id="f"><p id="say"></p><button id="go" aria-label="Plan it" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button><span id="tip" aria-hidden="true">Plan this trip</span></form></div>
 <div class="pin r" id="pc"><em></em><u></u><span>Area 52</span></div>
 <div class="pin l" id="pa"><em></em><u></u><span>The Cafe at the End of the Crater</span></div>
 <div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
