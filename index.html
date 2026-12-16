@@ -107,7 +107,7 @@ const U={};for(const n of['res','c','R','rot','tilt','det','day','glow','gh','t'
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?4*x**3:1-((-2*x+2)**3)/2,mix=(a,b,k)=>a+(b-a)*k;
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const A0='Hotel California',B0='The Cafe at the End of the Crater';
-const line=[['I want to go from '],[A0,1],[' to '],[B0,1],[' '],['next week',1],[', and I want this trip to be '],['fun',1],['.']];
+const line=[['I want to go from '],[A0,1],[' to '],[B0,1],[' '],['next week',0],[', and I want this trip to be '],['fun',1],['.']];
 const ends=line.map((n=>x=>n+=x[0].length)(0)),len=ends[8];
 let typed=-1;
 const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...line.map(([s,b])=>{const e=document.createElement(b?'b':'span');e.textContent=s.slice(0,Math.max(0,k));k-=s.length;return e}),...(n<len?[document.createElement('i')]:[]));
@@ -135,7 +135,7 @@ const win=(x,y,w,h,r=1.5)=>`<rect class="w" x="${x}" y="${y}" width="${w}" heigh
 const glow='<ellipse class="gl" cx="60" cy="98" rx="62" ry="9" fill="#ffb27a" style="filter:blur(7px)"/>';
 const town=[['Redrock',`<path d="M12 100a48 46 0 0 1 96 0z" fill="${hull}"/><path d="M66 54.5a48 46 0 0 1 42 45.5H78c0-18-3-34-12-45.5z" fill="${mid}"/><path d="M60 54v-16" stroke="${hull}" stroke-width="3"/><circle class="w" cx="60" cy="35" r="4"/>${win(27,76,13,9,4)}${win(46,70,13,9,4)}${win(66,70,13,9,4)}${win(85,76,11,9,4)}<path d="M50 100V91a10 9 0 0 1 20 0v9z" fill="${dk}"/>`],
 ['Dusthop',`<path d="M42 100 48 22h26l6 78z" fill="${hull}"/><path d="M63 22h11l6 78H65z" fill="${mid}"/><rect x="40" y="16" width="42" height="9" rx="4" fill="${hull}"/><path d="M46 14a15 15 0 0 1 24-8z" fill="${mid}"/><path d="M60 14V8" stroke="${hull}" stroke-width="3"/>${[34,46,58,70].map(y=>win(51,y,8,6)+win(64,y,8,6)).join('')}<path d="M16 100V78h26v22z" fill="${hull}"/><path d="M80 100V72h26v28z" fill="${mid}"/>${win(22,84,14,6)}${win(87,79,13,6)}${win(54,86,14,14,3)}`],
-['Twomoons',`<path d="M28 100 34 70M50 100 44 70M76 100 80 62M102 100 98 62" stroke="${dk}" stroke-width="5"/><circle cx="39" cy="56" r="25" fill="${hull}"/><path d="M47 32.500a25 25 0 0 1-8 48.500c9-12 12-34 8-48.500z" fill="${mid}"/><circle cx="89" cy="42" r="30" fill="${hull}"/><path d="M98 13.500A30 30 0 0 1 90 72c11-15 14-42 8-58.500z" fill="${mid}"/><path d="M60 56h8" stroke="${dk}" stroke-width="8"/>${win(22,51,10,9,4)}${win(37,51,9,9,4)}${win(68,37,11,10,4)}${win(84,37,11,10,4)}`],
+['Twomoons',`<path d="M28 100 34 70M50 100 44 70M76 100 80 62M102 100 98 62" stroke="${dk}" stroke-width="5"/><circle cx="39" cy="56" r="25" fill="${hull}"/><path d="M47 32.500a25 25 0 0 1-8 48.500c9-12 12-34 8-48.500z" fill="${mid}"/><circle cx="89" cy="42" r="30" fill="${hull}"/><path d="M98 13.500A30 30 0 0 1 90 72c11-15 14-42 8-58.500z" fill="${mid}"/><path d="M60 56h8" stroke="${dk}" stroke-width="8"/><path class="w" d="M15.500 49h47a25 25 0 0 1 .8 11H14.700a25 25 0 0 1 .8-11z"/><path class="w" d="M60 35h58a30 30 0 0 1 .5 13H59.500a30 30 0 0 1 .5-13z"/><path d="M30 49v11M46 49v11M78 35v13M100 35v13" stroke="#7d5544" stroke-width="2"/>`],
 ['Marsave',`<path d="M8 100V62a52 34 0 0 1 104 0v38z" fill="${hull}"/><path d="M72 29.500A52 34 0 0 1 112 62v38H82V62c0-13-4-25-10-32.500z" fill="${mid}"/><path d="M26 100V66a24 18 0 0 1 48 0v34z" fill="${dk}"/>${[70,79,88].map(y=>win(32,y,36,5)).join('')}${win(90,66,12,8)}${win(90,80,12,8)}<path d="M100 40V18" stroke="${hull}" stroke-width="3"/><circle class="w" cx="100" cy="15" r="3.500"/>`],
 ['Domestay',`<rect x="12" y="76" width="96" height="24" rx="11" fill="${hull}"/><path d="M78 76h19a11 12 0 0 1 0 24H78z" fill="${mid}"/><rect x="22" y="50" width="76" height="24" rx="11" fill="${hull}"/><path d="M72 50h15a11 12 0 0 1 0 24H72z" fill="${mid}"/><path d="M60 50V24" stroke="${hull}" stroke-width="3"/><path d="M30 26 56 14v14L30 40zM64 14l26-8v14l-26 8z" fill="#3c5f9e"/>${[22,42,62,88].map(x=>win(x,84,11,8,3)).join('')}${[34,52,78].map(x=>win(x,58,11,8,3)).join('')}`]];
 $('town').innerHTML=town.map(([n,d],i)=>`<div class="bld"><div style="transition-delay:${i*.13}s"><svg viewBox="0 0 120 104" aria-hidden="true">${shd}${glow}${d}</svg></div><b>${n}</b></div>`).join('');
@@ -144,19 +144,20 @@ $('chips').innerHTML=[['From',A0],['To',B0],['When','Next week'],['Mood','Fun']]
 const blds=[...document.querySelectorAll('.bld')],days=[...document.querySelectorAll('.day')],chips=[...document.querySelectorAll('.chip')];
 let p0=0;const bots=town.map(()=>({tr:[],n:-1}));
 const mid2=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+const low=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.bottom+18]};
 const say=x=>{if($('st').textContent!==x){$('st').textContent=x;if(!calm)$('st').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}};
 const plan=()=>{if(p0)return;free=held=false;tilt=.1;rot=home;
  const bs=[...$('say').children],from=[1,3,5,7].map(i=>bs[i].getClientRects()[0]);
- p0=performance.now();$('plan').classList.add('on');$('ask').classList.remove('on');$('no').classList.remove('on');say('Reading your trip');
+ p0=performance.now();$('plan').classList.add('on');$('ask').classList.remove('on');$('no').classList.remove('on');$('st').textContent='';
  if(calm)return;
  const o={fill:'both',easing:'cubic-bezier(.3,.9,.3,1)'};
  chips.forEach((c,i)=>{const b=c.getBoundingClientRect(),f=from[i];c.animate([{opacity:0,transform:`translate(${f.left-b.left-10}px,${f.top-b.top-14}px) scale(.9)`},{opacity:1,offset:.2},{opacity:1,transform:'none'}],{...o,duration:1000,delay:250+i*130})});
  const w=mid2(chips[2]);days.forEach((d,i)=>{const m=mid2(d);d.animate([{opacity:0,transform:`translate(${w[0]-m[0]}px,${w[1]-m[1]}px) scale(.3)`},{opacity:1,transform:'none'}],{...o,duration:650,delay:2100+i*80})})};
 const work=(p,W,H,dt)=>{
- $('plan').classList.toggle('up',p>1.7);say(p<2.1?'Reading your trip':p<3.7?'Checking all 7 days':'Asking 5 booking sites');
+ $('plan').classList.toggle('up',p>1.7);if(p>.6)say(p<2.1?'Reading your trip':p<3.7?'Checking all 7 days':'Asking 5 booking sites');
  if(calm){blds.forEach(b=>b.classList.add('lit'));return}
- bots.forEach((b,i)=>{const q=p-3.6-i*.28;if(q<0)return;const T=2.7,n=Math.floor(q/T),k=(q%T)/T,di=(n*3+i*2)%7,d=mid2(days[di]),e=blds[i].getBoundingClientRect(),y=e.top-(W<700?40:68),up=k>.58;
-  const f=k<.4?ease(k/.4):k<.58?1:1-ease((k-.58)/.42),d2=up?mid2(days[((n+1)*3+i*2)%7]):d,bend=(i-2)*W*.03+(up?1:-1)*W*.05;
+ bots.forEach((b,i)=>{const q=p-3.6-i*.28;if(q<0)return;const T=2.7,n=Math.floor(q/T),k=(q%T)/T,di=(n*3+i*2)%7,d=low(days[di]),e=blds[i].getBoundingClientRect(),y=e.top-(W<700?40:68),up=k>.58;
+  const f=k<.4?ease(k/.4):k<.58?1:1-ease((k-.58)/.42),d2=up?low(days[((n+1)*3+i*2)%7]):d,bend=(i-2)*W*.03+(up?1:-1)*W*.05;
   const x=mix(d2[0],e.left,f)+bend*Math.sin(Math.PI*f),yy=mix(d2[1],y,f);
   if(b.n!==n&&k<.1){b.n=n;days[di].classList.add('hit');setTimeout(()=>days[di].classList.remove('hit'),420)}
   blds[i].classList.toggle('lit',k>.36&&k<.74);
@@ -177,7 +178,7 @@ function frame(now){
  const Ra=Math.exp(mix(Math.log(Math.max(3.1,1.8*A)),Math.log(R1),z)),R=Math.exp(mix(Math.log(Ra),Math.log(R2),z2)),top=mix(mix(-.045,y1+R1,z),A<.8?-.21:-.235,z2);
  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,0,top-R);gl.uniform1f(U.R,R);
  scale=R*H;
- if(p0)rot=home;else if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,2.5,8.5)))+.05*Math.sin(Math.max(0,t-8.5)*.35);
+ if(p0){rot=home;tilt=mix(.1,-.95,z2)}else if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,2.5,8.5)))+.05*Math.sin(Math.max(0,t-8.5)*.35);
  else if(!held){rot+=vx*dt;tilt=Math.max(-1.1,Math.min(1.1,tilt+vy*dt));const k=Math.exp(-dt*1.6);vx*=k;vy*=k}
  gl.uniform1f(U.rot,rot);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.det,seg(R,.4,1.4));gl.uniform1f(U.day,seg(t,4.2,6.6));
  gl.uniform1f(U.glow,ease(seg(t,.4,2.6)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.4,3))),mix(.026,.17,z2),z));gl.uniform1f(U.t,calm?0:t);
