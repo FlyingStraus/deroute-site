@@ -42,11 +42,11 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .col h3{margin:0;font:600 16px/1.2 'DM Sans',system-ui,sans-serif;text-align:center;color:#fff}
 .op{border-radius:11px;background:#14100eeb;border:1px solid #ffffff33;padding:8px 10px;line-height:1.25;opacity:0;transition:background .5s,border-color .5s}
 .op b{display:flex;justify-content:space-between;gap:6px;font-size:15px;font-weight:600;color:#fff;transition:color .5s}.op span{display:block;font-size:13px;color:#d8cdc3;transition:color .5s}
-.op p{margin:0;font-weight:600;font-size:15px;line-height:1.2;color:#ffb199;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}
+.op p{margin:0;font-weight:600;font-size:15px;line-height:1.2;color:#efe7df;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}
 .op.no{background:#0a0706d9;border-color:#ffffff14}.op.no b,.op.no span{color:#8d837c;text-decoration:line-through}.op.no p{max-height:60px;opacity:1;margin-bottom:4px}
-.op.hit{background:#7a1f12;border-color:#ff8f70}.op.hit p{color:#fff}
-.op.yes{background:#f8e7d8;border-color:#fff}.op.yes b{color:#24120a}.op.yes span{color:#5b3a2a}
-#span{position:absolute;left:0;bottom:10px;width:calc(57.14% - 4px);border-radius:12px;background:#f8e7d8;color:#24120a;font-weight:600;font-size:16px;padding:10px 16px;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0 round 12px)}
+.op.hit{background:#2a2420;border-color:#ffffff8c}.op.hit p{color:#fff}
+.op.yes{background:#1d1814;border-color:#fff}.op.yes b{color:#fff}.op.yes span{color:#efe7df}
+#span{position:absolute;left:0;bottom:10px;width:calc(57.14% - 4px);border-radius:12px;background:var(--hot);color:#1a0d07;font-weight:600;font-size:16px;padding:10px 16px;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0 round 12px)}
 #opt{position:absolute;left:max(24px,5vw);top:51%;transform:translateY(-50%);width:min(580px,42vw);max-height:calc(100% - 90px);overflow-y:auto;scrollbar-width:none;padding-top:12px;visibility:hidden;color:#fff;display:grid;gap:16px}
 @media(max-height:780px) and (min-width:701px){#opt{gap:13px;top:53%}.ph,.ph img{height:104px!important}.sg{margin-top:8px!important}.fl{padding-block:11px 10px!important}}
 .p4 #opt{visibility:visible;pointer-events:auto}.why #opt{visibility:hidden!important}.why #week{visibility:visible;pointer-events:auto}.p4 #st{visibility:hidden}.why #st{visibility:visible}
