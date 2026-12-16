@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>DeRoute on Mars</title>
 <meta name="claude:search" content="First page of a travel planner demo set on Mars. A dark screen lights up with a planet horizon, the name DeRoute sits on the curve, then the view pulls back to a photo-real Mars you can drag to spin, with the question and a trip request above it two places popping up on the map and an arrow flying between them. Pressing the arrow splits the request and small starships carry it to five booking buildings on the planet horizon; fifteen tickets come out and are cut to two trips. Also called a hero page, landing page intro or product demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f6eee6;--hot:#ffb27a}
 *{box-sizing:border-box;min-width:0}
@@ -144,25 +144,35 @@ const arc=(k,W,H,R,cy)=>{const a=Math.sin((1-k)*om)/Math.sin(om),b=Math.sin(k*om
 const ship=(x,y,a,n,fire=0,heat=0,al=1)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(a);g.scale(n,n);
  if(heat>0){const h=g.createRadialGradient(-.1,0,.05,-.1,0,.62);h.addColorStop(0,`rgba(140,255,235,${.75*heat})`);h.addColorStop(1,'rgba(70,220,210,0)');g.fillStyle=h;g.fillRect(-.8,-.7,1.4,1.4)}
  if(fire>0){const l=(.5+.12*Math.sin(performance.now()*.05))*fire,f=g.createLinearGradient(0,.48,0,.5+l);f.addColorStop(0,'#fff');f.addColorStop(.35,'#ffd9a0');f.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=f;g.beginPath();g.moveTo(-.075,.49);g.quadraticCurveTo(-.1,.5+l*.5,0,.5+l);g.quadraticCurveTo(.1,.5+l*.5,.075,.49);g.fill()}
- g.fillStyle='#3a3f47';for(const m of[-1,1]){g.beginPath();g.moveTo(m*.09,-.33);g.lineTo(m*.185,-.2);g.lineTo(m*.185,-.13);g.lineTo(m*.1,-.16);g.fill();g.beginPath();g.moveTo(m*.1,.2);g.lineTo(m*.235,.37);g.lineTo(m*.235,.49);g.lineTo(m*.1,.49);g.fill()}
- const b=g.createLinearGradient(-.11,0,.11,0);b.addColorStop(0,'#15171b');b.addColorStop(.3,'#23262c');b.addColorStop(.36,'#c9d0d8');b.addColorStop(.6,'#ffffff');b.addColorStop(1,'#8d959f');g.fillStyle=b;
+ g.fillStyle='#aab1ba';for(const m of[-1,1]){g.beginPath();g.moveTo(m*.09,-.33);g.lineTo(m*.185,-.2);g.lineTo(m*.185,-.13);g.lineTo(m*.1,-.16);g.fill();g.beginPath();g.moveTo(m*.1,.2);g.lineTo(m*.235,.37);g.lineTo(m*.235,.49);g.lineTo(m*.1,.49);g.fill()}
+ const b=g.createLinearGradient(-.11,0,.11,0);b.addColorStop(0,'#2a2d33');b.addColorStop(.2,'#34383f');b.addColorStop(.24,'#f2f4f6');b.addColorStop(.7,'#ffffff');b.addColorStop(1,'#c6ccd3');g.fillStyle=b;
  g.beginPath();g.moveTo(0,-.5);g.bezierCurveTo(.07,-.44,.108,-.34,.11,-.22);g.lineTo(.11,.49);g.lineTo(-.11,.49);g.lineTo(-.11,-.22);g.bezierCurveTo(-.108,-.34,-.07,-.44,0,-.5);g.fill();g.restore()};
 const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
-// one hop: up, over, belly down, flip, burn, land. u along the ground, v height
-const hop=k=>{const q=1-k;return[3*q*k*k+k**3,3.6*q*k]},LOOP=11;
+// one hop, drawn like a launch diagram: up, over, belly first, flip, burn, land. u along the ground, v height
+const hop=k=>{const q=1-k;return[3.2*q*k*k+k**3,2.9*q*q*k+3.9*q*k*k]},LOOP=11.4;
+const marks=[[.04,1,64,.5,'Launch',''],[.3,1,-8,2.6,'Ascent',''],[.63,-1,-74,4.6,'Belly first','The air slows it down'],[.80,-1,-38,6.2,'Flip maneuver','Nose up, engines light'],[.95,-1,74,7.7,'Landing burn','One soft touchdown']];
+if(document.fonts)document.fonts.load('600 17px "Barlow Semi Condensed"');
 const flight=(t,W,H,R,cy,al)=>{if(al<=0)return;const A=arc(0,W,H,R,cy),B=arc(1,W,H,R,cy);if(!A[2]||!B[2])return;
- const hi=Math.min(R*H*.62,Math.hypot(B[0]-A[0],B[1]-A[1])*.72),at=k=>{const[u,v]=hop(k);return[mix(A[0],B[0],u),mix(A[1],B[1],u)-v*hi]};
- const T=((t%LOOP)+LOOP)%LOOP,k=T<1.2?.10*seg(T,0,1.2)**2:T<6?mix(.10,.76,(x=>x*x*(3-2*x)*.35+x*.65)(seg(T,1.2,6))):mix(.76,1,1-(1-seg(T,6,9))**2.1);
- const N=W<700?30:44,seen=seg(t,0,1.4);for(let i=0;i<=N*seen;i++){const q=i/N,[x,y]=at(q);g.globalAlpha=al*(q<=k?1:.42);g.fillStyle=q<=k?'#fff':'#ffe3cd';g.beginPath();g.arc(x,y,q<=k?1.9:1.5,0,7);g.fill()}
- if(t<.9)return;const p=at(k),e=at(Math.min(1,k+.01)),f=at(Math.max(0,k-.01)),dir=B[0]<A[0]?-1:1,tan=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
- const belly=dir*1.72,up=seg(T,.6,2.4),fl=ease(seg(T,6.1,7.3));
- let a=T<.6?0:turn(0,tan,up);a=turn(a,belly,ease(seg(T,3.4,4.6)));a=mix(a,0,fl);a+=-dir*.16*Math.sin(Math.PI*seg(T,7,7.8));
- const n=W<700?36:50,lift=n*.5,x=p[0],y=p[1]-lift*(T<1.2?1-.6*seg(T,.5,1.2):T>6.6?mix(.4,1,seg(T,6.6,8.8)):.4);
+ const hi=Math.min(R*H*.66,Math.hypot(B[0]-A[0],B[1]-A[1])*.74),at=k=>{const[u,v]=hop(k);return[mix(A[0],B[0],u),mix(A[1],B[1],u)-v*hi]};
+ const run=Math.max(0,t-.9)*.84,T=run%LOOP,k=T<1.2?.08*seg(T,0,1.2)**2:T<6?mix(.08,.77,(x=>x*x*(3-2*x)*.35+x*.65)(seg(T,1.2,6))):mix(.77,1,1-(1-seg(T,6,9))**2.1);
+ const n=W<700?38:54,out=1-seg(T,10.7,LOOP),p=at(k),e=at(Math.min(1,k+.01)),f=at(Math.max(0,k-.01)),dir=B[0]<A[0]?-1:1,tan=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
+ const x=p[0],y=p[1]-n*.5*(T<1.2?1-.6*seg(T,.5,1.2):T>6.6?mix(.4,1,seg(T,6.6,8.8)):.4);
+ const path=(a,b,dash,op)=>{g.setLineDash(dash);g.globalAlpha=al*op;g.beginPath();let on=false;for(let i=0;i<=90;i++){const q=i/90;if(q<a||q>b)continue;const[X,Y]=at(q);if(Math.hypot(X-x,Y-y)<n*.62){on=false;continue}on?g.lineTo(X,Y):g.moveTo(X,Y);on=true}g.stroke();g.setLineDash([])};
+ g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=1.4;path(k,seg(t,0,1.2),[3,6],.6);g.lineWidth=2;path(0,k,[],out);
+ // launch cloud and rings
+ const c=seg(T,.1,1.6)*(1-seg(T,2.6,4));if(c>0){g.fillStyle='#8d8079';for(const[m,w]of[[-17,8],[-8,11],[2,13],[12,10],[20,6]]){g.globalAlpha=al*c*.95;g.beginPath();g.arc(A[0]+m*(.5+.5*c),A[1]-w*.25,w*c*(n/54),0,7);g.fill()}}
+ g.lineWidth=1;g.setLineDash([2,3]);for(const q of[A,B])for(const m of[1,1.6]){g.globalAlpha=al*.7*(q===A?1-seg(T,2.6,4):seg(T,7.6,8.6)*out);g.beginPath();g.ellipse(q[0],q[1]+2,19*m,6*m,0,0,7);g.stroke()}g.setLineDash([]);
+ const belly=dir*1.72,fl=ease(seg(T,6.1,7.3));
+ let a=T<.6?0:turn(0,tan,seg(T,.6,2.4));a=turn(a,belly,ease(seg(T,3.4,4.6)));a=mix(a,0,fl);a+=-dir*.16*Math.sin(Math.PI*seg(T,7,7.8));
  const fire=T<3?1-seg(T,2.4,3):seg(T,6.2,6.5)*(1-seg(T,8.85,9.05)),heat=seg(T,4.2,4.9)*(1-seg(T,5.7,6.2));
- if(T>8.2&&T<9.9){const d=seg(T,8.2,9.9);g.globalAlpha=al*.5*(1-d);g.fillStyle='#e8b797';for(const m of[-1,-.45,.45,1]){g.beginPath();g.ellipse(x+m*(6+26*d),p[1]+1,5+9*d,2.5+4*d,0,0,7);g.fill()}}
- ship(x,y,a,n,fire,heat,al*Math.min(seg(t,.9,1.3),seg(T,0,.3),1-seg(T,10.5,11)));
- const say2=T>6.15&&T<7.4?'Flip':T>7.4&&T<9?'Landing burn':T>4.3&&T<5.9?'Belly first':'';
- if(say2&&W>=700){g.globalAlpha=al;g.font='600 14px DM Sans,system-ui,sans-serif';g.textAlign=dir<0?'left':'right';g.lineWidth=4;g.strokeStyle='#120a07cc';g.fillStyle='#fff';const X=x-dir*(n*.55+10);g.strokeText(say2,X,y+5);g.fillText(say2,X,y+5)}
+ ship(x,y,a,n,fire,0,al*Math.min(seg(t,.6,.9),seg(T,0,.25),out));
+ g.lineWidth=1.6;if(heat>0)for(const m of[0,7]){g.globalAlpha=al*heat*(m?.5:1);g.beginPath();g.moveTo(x-n*.72,y-6+m);g.quadraticCurveTo(x,y+n*.62+m,x+n*.72,y-6+m);g.stroke()}
+ const fc=seg(T,6.1,6.5)*(1-seg(T,7.4,7.9));if(fc>0){g.globalAlpha=al*fc;g.beginPath();g.arc(x,y,n*.72,-Math.PI*.5,-Math.PI*.5+Math.PI*1.45*seg(T,6.1,7.4));g.stroke()}
+ // labels with dotted leader lines, outside the planet
+ if(W>=1000)for(const[q,side,dy,when,big,small]of marks){const o=al*seg(T,when,when+.5)*out;if(o<=0)continue;const[X,Y]=at(q),ex=W/2+side*(R*H+34),ey=Y+dy,fx2=ex+side*150;
+  g.globalAlpha=o*.65;g.lineWidth=1;g.strokeStyle='#fff';g.setLineDash([2,3]);g.beginPath();g.moveTo(fx2,ey);g.lineTo(ex,ey);g.lineTo(X+side*n*.5,Y);g.stroke();g.setLineDash([]);
+  g.globalAlpha=o;g.textAlign=side<0?'left':'right';g.fillStyle='#fff';g.font='600 17px "Barlow Semi Condensed",sans-serif';g.fillText(big.toUpperCase(),fx2,ey-8);
+  g.fillStyle='#c4bbb4';g.font='400 15px "Barlow Semi Condensed",sans-serif';g.fillText(small,fx2,ey+20)}
  g.globalAlpha=1};
 // the booking sites: made-up names, drawn as small Mars buildings
 const hull='#ead6c5',mid='#c39c85',dk='#7d5544',shd='<ellipse cx="78" cy="101" rx="60" ry="6" fill="#1c0a05" opacity=".5"/>';
