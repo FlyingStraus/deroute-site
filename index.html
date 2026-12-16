@@ -1,31 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>DeRoute on Mars</title>
-<meta name="claude:search" content="First page of a travel planner demo set on Mars. A dark screen lights up with a planet horizon, the name DeRoute sits on the curve, then the view pulls back to a spinning photo-real Mars with the name on top and a trip request below. Also called a hero page, landing page intro or product demo.">
+<meta name="claude:search" content="First page of a travel planner demo set on Mars. A dark screen lights up with a planet horizon, the name DeRoute sits on the curve, then the view pulls back to a photo-real Mars you can drag to spin, with the question and a trip request above it and two places popping up on the map. Also called a hero page, landing page intro or product demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#f6eee6;--mute:#c9b8ab}
+:root{color-scheme:dark;--ink:#f6eee6;--hot:#ffb27a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:#050404;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0;line-height:1.05;letter-spacing:-.02em}
-h1{position:fixed;left:50%;top:0;font-size:clamp(60px,11vw,150px);transform-origin:50% 50%;opacity:0;will-change:transform;white-space:nowrap}
-#ask{position:fixed;left:0;right:0;top:64%;display:grid;justify-items:center;gap:18px;padding:0 16px;opacity:0;pointer-events:none}
-#ask.on{pointer-events:auto}
-h2{font-size:clamp(30px,4.4vw,54px);text-align:center;text-shadow:0 2px 30px #000a}
-form{width:min(680px,100%);display:flex;align-items:end;gap:12px;background:#140c09d9;border:1px solid #f6eee63d;border-radius:22px;padding:14px 14px 14px 22px}
-#say{flex:1;margin:0;min-height:3em;font-size:18px;align-self:center}
-#say b{font-weight:600;color:#ffb27a}
-button{font:600 16px 'DM Sans',system-ui,sans-serif;min-height:46px;border-radius:99px;border:0;padding:0 22px;background:var(--ink);color:#1a0f0a;cursor:pointer;white-space:nowrap}
-button:hover{background:#fff}:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
-#re{position:fixed;right:16px;top:16px;background:#140c0999;color:var(--ink);border:1px solid #f6eee63d;font-size:14px;min-height:44px;padding:0 16px}
-#no{position:fixed;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:var(--mute);margin:0}
-@media(max-width:560px){#ask{top:53%}form{display:grid;padding:16px}form button{width:100%}#say{font-size:17px;min-height:4.5em}}
+h1{position:fixed;left:50%;top:0;font-size:clamp(60px,11vw,150px);transform-origin:50% 50%;opacity:0;will-change:transform;white-space:nowrap;pointer-events:none}
+#ask{position:fixed;left:0;right:0;top:11.5%;display:grid;justify-items:center;gap:clamp(16px,2.6vh,26px);padding:0 16px;opacity:0;pointer-events:none}
+h2{font-size:clamp(38px,5.4vw,72px);text-align:center;text-wrap:balance}
+form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background:#212121f2;border:1px solid #ffffff26;border-radius:28px;padding:8px 8px 8px 22px;box-shadow:0 12px 40px #0008}
+#ask.on form{pointer-events:auto}
+#say{flex:1;margin:0;padding:9px 0;min-height:66px;font-size:17px;line-height:24px;color:#ececec}
+#say b{font-weight:600;color:var(--hot)}#say i{display:inline-block;width:2px;height:20px;background:#ececec;vertical-align:-4px;margin-left:1px;animation:b 1s steps(2) infinite}
+@keyframes b{to{opacity:0}}
+#go{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+#go:disabled{background:#4a4a4a;color:#9a9a9a;cursor:default}#go:not(:disabled):hover{transform:scale(1.07)}
+#re{position:fixed;right:16px;top:16px;background:none;color:#d8cdc3;border:0;font:500 14px 'DM Sans',system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}#re:hover{color:#fff}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.pin{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .25s}
+.pin>*{position:absolute;transform:scale(0)}
+.pin u{left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--hot);border:3px solid #1a0d07;box-shadow:0 0 0 2px var(--hot)}
+.pin em{left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--hot)}
+.pin span{font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;top:-11px;background:#120a07e0;padding:2px 9px;border-radius:8px}
+.pin.l span{right:18px;transform-origin:100% 50%}.pin.r span{left:18px;transform-origin:0 50%}
+.pin.on u,.pin.on span{animation:pop .5s cubic-bezier(.2,1.9,.4,1) forwards}.pin.on span{animation-delay:.1s}
+.pin.on em{animation:ring 2.4s .3s ease-out infinite}
+@keyframes pop{to{transform:scale(1)}}@keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(4.2);opacity:0}}
+#no{position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:#c9b8ab;margin:0;padding:0 16px;opacity:0;transition:opacity .6s;pointer-events:none}#no.on{opacity:1}
+@media(max-width:700px){#ask{top:10%}#say{min-height:114px;font-size:16px}form{padding-left:18px}
+.pin span{white-space:normal;width:126px;text-align:center;font-size:14px;top:auto}.pin.l span,.pin.r span{left:-63px;right:auto;bottom:16px;transform-origin:50% 100%}}
+@media(prefers-reduced-motion:reduce){.pin.on *{animation-duration:.01s!important;animation-iteration-count:1!important}#say i{animation:none}}
 </style></head><body>
 <canvas id="c" aria-label="Mars, seen from orbit"></canvas>
 <h1 id="t">DeRoute</h1>
 <div id="ask"><h2>Where do you want to go today?</h2>
-<form id="f"><p id="say"></p><button>Plan it</button></form></div>
+<form id="f"><p id="say"></p><button id="go" aria-label="Plan it" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button></form></div>
+<div class="pin l" id="pa"><em></em><u></u><span>The Cafe at the End of the Crater</span></div>
+<div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
 <button id="re" type="button">Replay</button><p id="no" role="status"></p>
 <script>{
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false});gl.getExtension('OES_standard_derivatives');const an=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -33,7 +48,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fs=`#extension GL_OES_standard_derivatives : enable
 precision highp float;
-uniform vec2 res,c;uniform float R,rot,day,glow,gh,t;uniform sampler2D map;
+uniform vec2 res,c;uniform float R,rot,tilt,day,glow,gh,t;uniform sampler2D map;
 float h(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 vec3 sky(float x){
  vec3 a=vec3(.80,.17,.05),b=vec3(.97,.50,.17),d=vec3(.80,.60,.62),e=vec3(.42,.52,.80),f=vec3(.10,.22,.42);
@@ -43,7 +58,7 @@ void main(){
  vec2 p=(gl_FragCoord.xy-.5*res)/res.y,q=(p-c)/R;float r=length(q);
  vec3 l=normalize(vec3(-.50,.52,.72)),o=vec3(0.);
  float d=(r-1.)*R;
- vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),m=n;float a=.12;m.yz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.yz;
+ vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),m=n;float a=tilt;m.yz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.yz;
  float u=(atan(m.x,m.z)+rot)/6.28318+.5,ua=fract(u),ub=fract(u+.5)-.5;
  vec2 uv=vec2(fwidth(ua)<=fwidth(ub)?ua:ub,.5-asin(clamp(m.y,-1.,1.))/3.14159);
  vec3 k=texture2D(map,uv).rgb;
@@ -70,31 +85,50 @@ const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShade
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);gl.useProgram(pr);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U={};for(const n of['res','c','R','rot','day','glow','gh','t'])U[n]=gl.getUniformLocation(pr,n);
+const U={};for(const n of['res','c','R','rot','tilt','day','glow','gh','t'])U[n]=gl.getUniformLocation(pr,n);
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?4*x**3:1-((-2*x+2)**3)/2,mix=(a,b,k)=>a+(b-a)*k;
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
-const line=[['I want to go from '],['Olympus Base',1],[' to '],['Meridiani Base',1],[' next week, and I want this trip to be '],['fun',1],['.']],len=line.reduce((n,x)=>n+x[0].length,0);
+const line=[['I want to go from '],['The Cafe at the End of the Crater',1],[' to '],['Hotel California',1],[' next week, and I want this trip to be '],['fun',1],['.']];
+const ends=line.map((n=>x=>n+=x[0].length)(0)),len=ends[6];
 let typed=-1;
-const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...line.map(([s,b])=>{const e=document.createElement(b?'b':'span');e.textContent=s.slice(0,Math.max(0,k));k-=s.length;return e}))};
+const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...line.map(([s,b])=>{const e=document.createElement(b?'b':'span');e.textContent=s.slice(0,Math.max(0,k));k-=s.length;return e}),...(n<len?[document.createElement('i')]:[]));
+ $('pa').classList.toggle('on',n>=ends[1]);$('pb').classList.toggle('on',n>=ends[3]);$('go').disabled=n<len};
+// places on Mars: longitude, latitude in degrees
+const rad=Math.PI/180,home=-76*rad,spots=[['pa',-113,8],['pb',-40,-10]];
+let rot=home-1.5,tilt=.1,vx=0,vy=0,held=false,free=false,scale=1,last=0;
+const place=(W,H,R,cy)=>{for(const[id,lo,la]of spots){const f=lo*rad-rot,b=la*rad,x=Math.cos(b)*Math.sin(f),y=Math.sin(b),z=Math.cos(b)*Math.cos(f);
+ const Y=Math.cos(tilt)*y-Math.sin(tilt)*z,Z=Math.sin(tilt)*y+Math.cos(tilt)*z,e=$(id);
+ e.style.transform=`translate(${W/2+x*R*H}px,${H/2-(cy+Y*R)*H}px)`;e.style.opacity=Z>.12?1:0}};
+const hint=x=>{$('no').textContent=x;$('no').classList.add('on')};
 let t0=0,ready=false;
 function frame(now){
- requestAnimationFrame(frame);if(!ready)return;
+ requestAnimationFrame(frame);if(!ready)return;const dt=Math.min(.05,(now-last)/1000);last=now;
  const t=calm?20:(now-t0)/1000,W=innerWidth,H=innerHeight,A=W/H,D=Math.min(devicePixelRatio||1,2);
  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
  gl.viewport(0,0,cv.width,cv.height);
- const z=ease(seg(t,3.6,7)),R1=Math.min(.235,.37*A),y1=A<.8?.17:.11;
+ const z=ease(seg(t,3.6,7)),R1=A<.8?Math.min(.21,.42*A):.265,y1=A<.8?-.17:-.16;
  const R=Math.exp(mix(Math.log(Math.max(3.1,1.8*A)),Math.log(R1),z)),top=mix(-.045,y1+R1,z);
  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,0,top-R);gl.uniform1f(U.R,R);
- gl.uniform1f(U.rot,-1.2+(calm?0:now*.00006));gl.uniform1f(U.day,seg(t,4.2,6.6));
+ scale=R*H;
+ if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,2.5,8.5)))+.05*Math.sin(Math.max(0,t-8.5)*.35);
+ else if(!held){rot+=vx*dt;tilt=Math.max(-1.1,Math.min(1.1,tilt+vy*dt));const k=Math.exp(-dt*1.6);vx*=k;vy*=k}
+ gl.uniform1f(U.rot,rot);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.day,seg(t,4.2,6.6));
  gl.uniform1f(U.glow,ease(seg(t,.4,2.6)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.4,3))),.026,z));gl.uniform1f(U.t,calm?0:t);
  gl.drawArrays(gl.TRIANGLES,0,3);
- const b=$('t'),s=mix(1,A<.8?.62:.42,z),y=mix(.5*H+.045*H,Math.max(46,H*.075),z);
+ const b=$('t'),s=mix(1,A<.8?.5:.27,z),y=mix(.5*H+.045*H,Math.max(38,H*.052),z);
  b.style.opacity=ease(seg(t,1.5,2.8));b.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${s})`;
  const a=ease(seg(t,6.4,7.5));$('ask').style.opacity=a;$('ask').classList.toggle('on',a>.5);
- type(Math.floor(len*seg(t,7.4,10)));
+ type(Math.floor(len*seg(t,7.6,11.4)));place(W,H,R,top-R);if(t>12&&!free&&!$('no').textContent)hint('Drag Mars to spin it');
 }
-const go=()=>{t0=performance.now();$('no').textContent=''};
-$('re').onclick=go;$('f').onsubmit=e=>{e.preventDefault();$('no').textContent='Next step: the agent starts working here.'};
+const go=()=>{t0=performance.now();free=held=false;tilt=.1;vx=vy=0;$('no').textContent='';$('no').classList.remove('on')};
+$('re').onclick=go;$('f').onsubmit=e=>{e.preventDefault();hint('Next step: the agent starts working here.')};
+let px=0,py=0,pt=0;
+cv.onpointerdown=e=>{if((performance.now()-t0)/1000<7&&!calm)return;held=free=true;vx=vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('no').classList.remove('on')};
+cv.onpointermove=e=>{if(!held)return;const dx=-(e.clientX-px)/scale,dy=(e.clientY-py)/scale,d=Math.max(.004,(e.timeStamp-pt)/1000);
+ rot+=dx;tilt=Math.max(-1.1,Math.min(1.1,tilt+dy));vx=vx*.6+.4*dx/d;vy=vy*.6+.4*dy/d;px=e.clientX;py=e.clientY;pt=e.timeStamp};
+cv.onpointerup=cv.onpointercancel=e=>{held=false;if(e.timeStamp-pt>90)vx=vy=0};
+cv.addEventListener('wheel',e=>{if(performance.now()-t0<7000&&!calm)return;e.preventDefault();free=true;vx=Math.max(-5,Math.min(5,vx+(e.deltaX+e.deltaY)*.008))},{passive:false});
+addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&performance.now()-t0>7000){free=true;vx=k*1.2}});
 const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);ready=true;go()};
