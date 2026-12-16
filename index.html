@@ -200,7 +200,7 @@ const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;const A=pr
  const belly=dir*1.5,fl=ease(seg(T,6.1,7.3));
  let a=T<.6?0:turn(0,tan,seg(T,.6,2.4));a=turn(a,belly,ease(seg(T,3.4,4.6)));a=mix(a,0,fl);a+=-dir*.16*Math.sin(Math.PI*seg(T,7,7.8));
  const fire=T<3?1-seg(T,2.4,3):seg(T,6.2,6.5)*(1-seg(T,8.85,9.05)),heat=seg(T,4.2,4.9)*(1-seg(T,5.7,6.2));
- craft(x,y,a,n,fire,al*Math.min(seg(t,.6,.9),seg(T,0,.25),out));
+ if(!o2.left)craft(x,y,a,n,fire,al*Math.min(seg(t,.6,.9),seg(T,0,.25),out));
  g.lineWidth=1.6;if(heat>0)for(const m of[0,7]){g.globalAlpha=al*heat*(m?.5:1);g.beginPath();g.moveTo(x-n*.72,y-6+m);g.quadraticCurveTo(x,y+n*.62+m,x+n*.72,y-6+m);g.stroke()}
  const fc=seg(T,6.1,6.5)*(1-seg(T,7.4,7.9));if(fc>0){g.globalAlpha=al*fc;g.beginPath();g.arc(x,y,n*.72,-Math.PI*.5,-Math.PI*.5+Math.PI*1.45*seg(T,6.1,7.4));g.stroke()}
  // labels with dotted leader lines, outside the planet
@@ -287,7 +287,7 @@ function frame(now){
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||sel<1)$('pc').style.opacity=0;
  flight(t-8.1,W,H,R,top-R,t>8.1?1-seg(p,0,.3):0);
- if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:4.2}),flight(f-(sel>1?5.2:4.3),W,H,R,top-R,1,S52,Q,{once:1,d:4.2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:5})}}
+ if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:4.2,left:f>(sel>1?5.3:4.4)}),flight(f-(sel>1?5.2:4.3),W,H,R,top-R,1,S52,Q,{once:1,d:4.2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:5})}}
  if(t>9&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
 }
 const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
