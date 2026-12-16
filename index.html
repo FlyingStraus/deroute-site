@@ -168,7 +168,7 @@ const line=[['I want to go from '],[A0,1],[' to '],[B0,1],[' '],['next week',0],
 const ends=line.map((n=>x=>n+=x[0].length)(0)),len=ends[8];
 let typed=-1;
 const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...line.map(([s,b])=>{const e=document.createElement(b?'b':'span');if(!b&&s!=='next week')e.className='d';e.textContent=s.slice(0,Math.max(0,k));k-=s.length;return e}),...(n<len?[document.createElement('i')]:[]));
- $('pb').classList.toggle('on',n>=ends[1]);$('pa').classList.toggle('on',n>=ends[3]);$('go').disabled=n<len;$('f').classList.toggle('rdy',n>=len)};
+ $('pb').classList.toggle('on',n>=ends[1]);$('pa').classList.toggle('on',n>=ends[3]);$('go').disabled=n<1;$('f').classList.toggle('rdy',n>=len)};
 // places on Mars: longitude, latitude in degrees
 const rad=Math.PI/180,home=-76*rad,spots=[['pa',-124,6],['pb',-30,-14],['pc',-77,44]];
 let CX=0,why=0,rot=home-1.5,tilt=.1,vx=0,vy=0,held=false,free=false,scale=1,last=0;
@@ -218,7 +218,7 @@ $('chips').innerHTML=[['From',A0],['To',B0],['When','Next week'],['Mood','Fun']]
 const chips=[...document.querySelectorAll('.chip')],cols=[...document.querySelectorAll('.col')],ops=[...document.querySelectorAll('.op')],big=[...document.querySelectorAll('.fl')];
 // seconds after the click
 const LINE='We tried 50 servers to find you the best option';
-const Tsat=3.1,Task=4.3,Tweek=7.6,Tfly=8.3,Tcut=11.3,GAP=.4,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Thold=Tspan+1.8,Tmap=Thold+.1;
+const Tsat=3.1,Task=4.3,Tweek=7.6,Tfly=8.3,Tcut=11,GAP=.3,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Thold=Tspan+1.8,Tmap=Thold+.1;
 const sites=[...Array(50)].map((_,i)=>({x:((i*.618034+.11)%1-.5)*.94,d:.014+.15*((i*.7548777+.3)%1)**1.5,o:i/50,l:[...Array(6)].map((_,j)=>[((i*7+j*13)%17/17-.5)*15,((i*5+j*11)%13/13-.5)*5,.7+((i+j*3)%5)/6])}));
 let waiting=false,goOn=false,p0=0,cutN=0,step=0,sel=0,selT=0,picked=false,fin=false,sky=0;
 const mid2=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
@@ -268,28 +268,28 @@ function frame(now){
  const t=calm?20:(now-t0)/1000,W=innerWidth,H=innerHeight,A=W/H,D=Math.min(devicePixelRatio||1,2);
  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
  gl.viewport(0,0,cv.width,cv.height);
- const z=ease(seg(t,3.6,7)),R1=A<.8?Math.min(.21,.42*A):.265,y1=A<.8?-.17:-.16;
+ const z=ease(seg(t,2.7,5.4)),R1=A<.8?Math.min(.21,.42*A):.265,y1=A<.8?-.17:-.16;
  if(p0&&!calm&&step===2&&(now-p0)/1000>Thold&&!goOn){p0=now-Thold*1000;if(!waiting){waiting=true;$('next').classList.add('on')}}
  const p=p0?(calm?goOn?99:Thold:(now-p0)/1000):0,z3=ease(seg(p,Tmap,Tmap+1.8)),zz=ease(seg(p,2.1,4)),z2=zz*(1-z3),R2=A<.8?1.05:Math.max(1.1,1.7*A);
  const big3=W>700,R3=big3?Math.min(.37,.215*A):Math.min(.165,.36*A),y3=big3?-.03:.235;CX=big3?.25*A*z3*(1-why):0;why+=(($('plan').classList.contains('why')?1:0)-why)*Math.min(1,dt*6);
  const Ra=mix(Math.exp(mix(Math.log(Math.max(3.1,1.8*A)),Math.log(R1),z)),R3,zz*z3),R=Math.exp(mix(Math.log(Ra),Math.log(R2),z2)),top=p>=Tmap?mix(A<.8?-.21:-.235,y3+R3,z3):mix(mix(-.045,y1+R1,z),A<.8?-.21:-.235,zz);
  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,CX,top-R);gl.uniform1f(U.R,R);
  scale=R*H;
- if(p0&&!free){rot=home;tilt=mix(.1,-.95,z2)}else if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,2.5,8.5)))+.05*Math.sin(Math.max(0,t-8.5)*.35);
+ if(p0&&!free){rot=home;tilt=mix(.1,-.95,z2)}else if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,1.8,6.8)))+.05*Math.sin(Math.max(0,t-6.8)*.35);
  else if(!held){rot+=vx*dt;tilt=Math.max(-1.1,Math.min(1.1,tilt+vy*dt));const k=Math.exp(-dt*1.6);vx*=k;vy*=k}
- gl.uniform1f(U.rot,rot);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.det,seg(R,.4,1.4));gl.uniform1f(U.day,seg(t,4.2,6.6)*mix(1,.5,z2));
- gl.uniform1f(U.glow,ease(seg(t,.4,2.6)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.4,3))),mix(.026,.17,z2),z));gl.uniform1f(U.t,calm?0:t);
+ gl.uniform1f(U.rot,rot);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.det,seg(R,.4,1.4));gl.uniform1f(U.day,seg(t,3.2,5.2)*mix(1,.5,z2));
+ gl.uniform1f(U.glow,ease(seg(t,.2,1.9)));gl.uniform1f(U.gh,mix(.50*mix(.25,1,ease(seg(t,.2,2.3))),mix(.026,.17,z2),z));gl.uniform1f(U.t,calm?0:t);
  gl.drawArrays(gl.TRIANGLES,0,3);
  const b=$('t'),s=mix(1,A<.8?.5:.27,z),y=mix(.5*H+.045*H,Math.max(38,H*.052),z);
- b.style.opacity=ease(seg(t,1.5,2.8));b.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${s})`;
- const a=ease(seg(t,6.4,7.5))*(1-seg(p,1.9,2.4));$('ask').style.opacity=a;document.querySelector('#ask h2').style.opacity=1-seg(p,0,.35);$('ask').classList.toggle('on',a>.5&&!p0);
- type(Math.floor(len*seg(t,7.6,11.4)));
+ b.style.opacity=ease(seg(t,1,2.1));b.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${s})`;
+ const a=ease(seg(t,4.6,5.5))*(1-seg(p,1.9,2.4));$('ask').style.opacity=a;document.querySelector('#ask h2').style.opacity=1-seg(p,0,.35);$('ask').classList.toggle('on',a>.5&&!p0);
+ type(Math.floor(len*seg(t,5.4,8)));
  if(fx.width!==Math.round(W*D)||fx.height!==Math.round(H*D)){fx.width=Math.round(W*D);fx.height=Math.round(H*D)}
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||sel<1)$('pc').style.opacity=0;
- flight(t-11.5,W,H,R,top-R,t>11.5?1-seg(p,0,.3):0);
+ flight(t-8.1,W,H,R,top-R,t>8.1?1-seg(p,0,.3):0);
  if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:4.2}),flight(f-(sel>1?5.2:4.3),W,H,R,top-R,1,S52,Q,{once:1,d:4.2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:5})}}
- if(t>12&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
+ if(t>9&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
 }
 const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
  for(const c of[...chips,...cols,...ops,...big,$('span')]){c.getAnimations().forEach(a=>a.cancel());c.classList.remove('no','hit','yes','sel')}
@@ -310,12 +310,12 @@ $('pf').onsubmit=async e=>{e.preventDefault();const b=$('pf').querySelector('but
 $('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to my options':'Why not the other 13?';if(!w&&sel>=0)choose(sel)};
 $('f').onsubmit=e=>{e.preventDefault();hit('send');plan()};
 let px=0,py=0,pt=0;
-cv.onpointerdown=e=>{if(p0&&!fin||(performance.now()-t0)/1000<7&&!calm)return;held=free=true;vx=vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('no').classList.remove('on')};
+cv.onpointerdown=e=>{if(p0&&!fin||(performance.now()-t0)/1000<5.4&&!calm)return;held=free=true;vx=vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('no').classList.remove('on')};
 cv.onpointermove=e=>{if(!held)return;const dx=-(e.clientX-px)/scale,dy=(e.clientY-py)/scale,d=Math.max(.004,(e.timeStamp-pt)/1000);
  rot+=dx;tilt=Math.max(-1.1,Math.min(1.1,tilt+dy));vx=vx*.6+.4*dx/d;vy=vy*.6+.4*dy/d;px=e.clientX;py=e.clientY;pt=e.timeStamp};
 cv.onpointerup=cv.onpointercancel=e=>{held=false;if(e.timeStamp-pt>90)vx=vy=0};
-cv.addEventListener('wheel',e=>{if(p0&&!fin||performance.now()-t0<7000&&!calm)return;e.preventDefault();free=true;vx=Math.max(-5,Math.min(5,vx+(e.deltaX+e.deltaY)*.008))},{passive:false});
-addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&(!p0||fin)&&performance.now()-t0>7000){free=true;vx=k*1.2}});
+cv.addEventListener('wheel',e=>{if(p0&&!fin||performance.now()-t0<5400&&!calm)return;e.preventDefault();free=true;vx=Math.max(-5,Math.min(5,vx+(e.deltaX+e.deltaY)*.008))},{passive:false});
+addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&(!p0||fin)&&performance.now()-t0>5400){free=true;vx=k*1.2}});
 const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);ready=true;go();if(location.hash==='#page2'){t0-=13e3;setTimeout(plan,400)}if(location.hash==='#page4'){t0-=13e3;setTimeout(()=>{plan();$('sk').onclick();setTimeout(()=>{$('next').click();setTimeout(()=>{picked=true;choose(2);ask(2)},3200)},900)},400)}if(location.hash==='#page3'){t0-=13e3;setTimeout(()=>{plan();$('sk').onclick();setTimeout(()=>$('next').click(),900)},400)}};
