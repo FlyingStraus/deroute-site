@@ -34,7 +34,7 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 #fx{pointer-events:none;z-index:2}.pin{z-index:3}#re,h1{z-index:4}
 #plan{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:3}#plan.on{visibility:visible}
 #st{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:clamp(30px,4vw,52px);padding:0 16px}
-#chips{position:absolute;left:0;right:0;top:20.5%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;transition:opacity .5s}.wk #chips{opacity:0}
+#chips{position:absolute;left:0;right:0;top:20.5%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;transition:opacity .5s}.wk #chips,.p4 #chips{opacity:0}
 .chip{background:#1c1c1cf5;border:1px solid #ffffff3d;border-radius:18px;padding:9px 18px 10px;font-weight:600;font-size:17px;line-height:1.25;color:#fff;opacity:0}
 .chip small{display:block;font-weight:500;font-size:13px;color:var(--hot)}
 #week{position:absolute;left:0;right:0;top:21%;margin:auto;width:min(1240px,95vw);height:52%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;visibility:hidden}.wk #week{visibility:visible}
@@ -193,7 +193,7 @@ $('chips').innerHTML=[['From',A0],['To',B0],['When','Next week'],['Mood','Fun']]
 const chips=[...document.querySelectorAll('.chip')],cols=[...document.querySelectorAll('.col')],ops=[...document.querySelectorAll('.op')],big=[...document.querySelectorAll('.trip')];
 // seconds after the click
 const Tsat=3.1,Task=4,Tweek=6.2,Tfly=6.9,Tcut=10,GAP=.4,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Tmap=Tspan+2.6;
-const sites=[...Array(50)].map((_,i)=>({x:((i*.618034+.11)%1-.5)*.94,d:.014+.15*((i*.37713)%1)**1.5,o:i/50,l:[...Array(6)].map((_,j)=>[((i*7+j*13)%17/17-.5)*15,((i*5+j*11)%13/13-.5)*5,.7+((i+j*3)%5)/6])}));
+const sites=[...Array(50)].map((_,i)=>({x:((i*.618034+.11)%1-.5)*.94,d:.014+.15*((i*.7548777+.3)%1)**1.5,o:i/50,l:[...Array(6)].map((_,j)=>[((i*7+j*13)%17/17-.5)*15,((i*5+j*11)%13/13-.5)*5,.7+((i+j*3)%5)/6])}));
 let p0=0,cutN=0,step=0,sel=0,selT=0,picked=false,fin=false,sky=0;
 const mid2=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 const say=x=>{if($('st').textContent!==x){$('st').textContent=x;if(!calm)$('st').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}};
@@ -215,7 +215,7 @@ const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
  const XY=sites.map(s=>{const x=s.x*W/H,y=top-R+Math.sqrt(Math.max(0,R*R-x*x))-s.d;return[W/2+x*H,H/2-y*H]});
  const sx=p<Tsat+1.3?mix(-.15*W,W*.5,ease(seg(p,Tsat,Tsat+1.3))):mix(W*.5,W*1.2,ease(seg(p,Tweek-.5,Tweek+1.1))),sy=H*(small?.46:.43)-H*.16*ease(seg(p,Tweek-.5,Tweek+1.1))+3*Math.sin(p*1.6);
  if(p>2.4&&dim>0)sites.forEach((s,i)=>{const[x,y]=XY[i],t1=Task+.5+s.o*1.7,on=seg(p,t1,t1+.25),k=.7+s.d*5;
-  if(on>0){const r2=15*k*(1+.8*(1-seg(p,t1,t1+.9))),q=g.createRadialGradient(x,y,0,x,y,r2);q.addColorStop(0,'rgba(255,214,150,.85)');q.addColorStop(1,'rgba(255,150,70,0)');g.globalAlpha=on*dim*.8;g.fillStyle=q;g.fillRect(x-r2,y-r2,r2*2,r2*2)}
+  if(on>0){const r2=11*k*(1+.8*(1-seg(p,t1,t1+.9))),q=g.createRadialGradient(x,y,0,x,y,r2);q.addColorStop(0,'rgba(255,214,150,.85)');q.addColorStop(1,'rgba(255,150,70,0)');g.globalAlpha=on*dim*.8;g.fillStyle=q;g.fillRect(x-r2,y-r2,r2*2,r2*2)}
   g.fillStyle=on>0?'#fff1d6':'#d7a68c';for(const[a,b,c]of s.l){g.globalAlpha=dim*seg(p,2.4,3.4)*(on>0?.95:.4);g.beginPath();g.arc(x+a*k,y+b*k,c*k,0,7);g.fill()}
   const bm=seg(p,t1-.5,t1)*(1-seg(p,t1+.5,t1+1.3));if(bm>0){const ex=mix(sx,x,bm<1&&p<t1?seg(p,t1-.5,t1):1),ey=mix(sy+10,y,p<t1?seg(p,t1-.5,t1):1);g.globalAlpha=.55*bm;g.strokeStyle='#ffe6c4';g.lineWidth=1;g.beginPath();g.moveTo(sx,sy+10);g.lineTo(ex,ey);g.stroke()}});
  // the request goes up to the satellite
@@ -268,7 +268,7 @@ const go=()=>{p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on
  for(const c of[...chips,...cols,...ops,...big,$('span')]){c.getAnimations().forEach(a=>a.cancel());c.classList.remove('no','hit','yes','sel')}
  t0=performance.now();free=held=false;tilt=.1;vx=vy=0;$('no').textContent='';$('no').classList.remove('on')};
 $('re').onclick=go;$('sk').onclick=()=>{p0=Math.min(p0,performance.now()-(Tmap-.05)*1000);for(const c of[...chips,...cols,...ops])c.getAnimations().forEach(a=>a.finish())};
-big.forEach((b,i)=>{const f=e=>{picked=true;if(sel!==i||!e.target.closest('button'))choose(i);if(e.target.closest('button'))hint('')};b.onclick=f;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f(e)}}});
+big.forEach((b,i)=>{const f=e=>{picked=true;if(sel!==i||!e.target.closest('button'))choose(i);if(e.target.closest('button'))hint('Next page: the last popup')};b.onclick=f;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f(e)}}});
 $('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to the two trips':'Why not the other 13?';say(w?'Why 13 of them are out':'Same price. Which one?');if(!w)choose(sel)};
 $('f').onsubmit=e=>{e.preventDefault();plan()};
 let px=0,py=0,pt=0;
