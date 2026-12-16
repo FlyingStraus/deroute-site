@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><title>DeRoute on Mars</title>
 <meta name="claude:search" content="Interactive travel planner demo set on Mars. A planet horizon lights up, then a photo-real Mars you can spin sits under a written trip request. Sending it splits the sentence, a satellite asks 50 booking sites, and 15 options appear in a week of glass columns where 13 go dark with a reason. Two same-price trips remain, each showing its route on the planet. Also called a product demo or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=DM+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f6eee6;--hot:#ffb27a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:#050404;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0;line-height:1.05;letter-spacing:-.02em}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:500;margin:0;line-height:1.08;letter-spacing:-.035em;font-variation-settings:"opsz" 7}
 h1{position:fixed;left:50%;top:0;font-size:clamp(60px,11vw,150px);transform-origin:50% 50%;opacity:0;will-change:transform;white-space:nowrap;pointer-events:none}
 #ask{position:fixed;left:0;right:0;top:11.5%;display:grid;justify-items:center;gap:clamp(16px,2.6vh,26px);padding:0 16px;opacity:0;pointer-events:none}
 h2{font-size:clamp(38px,5.4vw,72px);text-align:center;text-wrap:balance}
@@ -47,17 +47,14 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .op.hit{background:#7a1f12;border-color:#ff8f70}.op.hit p{color:#fff}
 .op.yes{background:#f8e7d8;border-color:#fff}.op.yes b{color:#24120a}.op.yes span{color:#5b3a2a}
 #span{position:absolute;left:0;bottom:10px;width:calc(57.14% - 4px);border-radius:12px;background:#f8e7d8;color:#24120a;font-weight:600;font-size:16px;padding:10px 16px;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0 round 12px)}
-#two{position:absolute;inset:0;visibility:hidden}.p4 #two{visibility:visible}.why #two{visibility:hidden}.why #week{visibility:visible;pointer-events:auto}
-.trip{position:absolute;top:22%;width:min(340px,27vw);background:#1b1512f2;border:1px solid #ffffff2b;border-radius:22px;overflow:hidden;cursor:pointer;pointer-events:auto;box-shadow:0 20px 60px #0009;transition:opacity .3s,border-color .3s,box-shadow .3s;opacity:0}
-.trip:first-child{left:max(16px,calc(50% - 600px))}.trip:last-child{right:max(16px,calc(50% - 600px))}
-.trip .in{padding:16px 20px 18px}.trip h3{font:500 29px/1.05 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0 0 10px}
-.trip ul{list-style:none;margin:0 0 14px;padding:0;font-size:15px;line-height:1.35;display:grid;gap:5px;color:#e6dbd1}
-.trip footer{display:flex;justify-content:space-between;align-items:center;gap:8px}.trip footer b{font:500 32px/1 Newsreader,Georgia,serif}.trip footer small{display:block;font:500 13px/1.3 'DM Sans',system-ui,sans-serif;color:var(--hot)}
-.trip button{min-height:44px;border:0;border-radius:99px;padding:0 22px;font:600 15px 'DM Sans',system-ui,sans-serif;background:#f6eee6;color:#1a0f0a;cursor:pointer}
-.trip.sel{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot),0 20px 60px #0009}
-.pics{display:grid;grid-template-rows:100%;gap:2px;height:170px;background:#0c0806}.pics.d{grid-template-columns:1.25fr 1fr}.pics img{width:100%;height:100%;object-fit:cover;display:block}
-.soon{display:grid;place-items:end start;padding:12px 16px;font-size:14px;color:#f3dccb;background:radial-gradient(120% 90% at 70% 10%,#f0a36a,#8f3d22 45%,#2a0f08)}
-#why{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
+#note{position:absolute;left:max(24px,6vw);top:50%;transform:translateY(-50%);width:min(590px,42vw);visibility:hidden;font:400 clamp(20px,1.95vw,28px)/1.42 Literata,Georgia,serif;letter-spacing:-.012em;font-variation-settings:"opsz" 12;color:#f6eee6}
+.p4 #note{visibility:visible;pointer-events:auto}.why #note,.why #photo{visibility:hidden!important}.why #week{visibility:visible;pointer-events:auto}.p4 #st{visibility:hidden}.why #st{visibility:visible}
+#note p{margin:0 0 .85em}#note p>span{opacity:0}
+.lk{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:#ffb27a99;transition:color .25s}.lk:hover,.lk.sel{color:var(--hot);text-decoration-color:var(--hot)}
+#pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.3em;opacity:0}#pick button{min-height:50px;padding:0 24px;border-radius:99px;border:1px solid #f6eee6;background:none;color:#f6eee6;font:600 16px 'DM Sans',system-ui,sans-serif;letter-spacing:0;cursor:pointer;transition:background .2s,color .2s}#pick button:last-child{background:#f6eee6;color:#1a0f0a}#pick button:hover{background:var(--hot);border-color:var(--hot);color:#1a0f0a}
+#photo{position:absolute;top:0;right:0;bottom:0;width:58%;visibility:hidden;opacity:0;transition:opacity 1.1s;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.p4 #photo{visibility:visible}#photo.on{opacity:1}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}#photo img.on{opacity:1}
+#why{position:absolute;left:max(24px,6vw);bottom:20px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
 #next{position:absolute;left:50%;bottom:max(24px,5vh);transform:translate(-50%,16px);opacity:0;visibility:hidden;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:opacity .4s,transform .4s;white-space:nowrap}#next.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}#next:hover{background:#ffe9d6}
 #tip{position:absolute;left:calc(100% + 16px);bottom:10px;background:#fff;color:#111;font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none}
 #tip:before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;transform:rotate(45deg);border-radius:2px}
@@ -66,11 +63,11 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 #say span,#say b{transition:opacity .4s}.sp #say .d{opacity:.22}
 #re,#sk{z-index:5}#sk{position:fixed;right:84px;top:16px;background:none;color:#d8cdc3;border:0;font:500 14px 'DM Sans',system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}#sk[hidden]{display:none}
 #no{position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:#c9b8ab;margin:0;padding:0 16px;opacity:0;transition:opacity .6s;pointer-events:none}#no.on{opacity:1}#plan.on~#no{color:#fff;text-shadow:0 1px 8px #000,0 0 3px #000;z-index:3}
-@media(max-width:1100px){.trip{top:auto;bottom:74px;width:min(440px,calc(50vw - 18px));}.trip:first-child{left:max(12px,calc(50% - 446px))}.trip:last-child{right:max(12px,calc(50% - 446px))}.pics{height:130px}
+@media(max-width:1100px){
 #tip{left:auto;right:4px;bottom:auto;top:calc(100% + 14px)}#tip:before{left:auto;right:18px;top:-5px;margin:0}@keyframes nud{50%{transform:translateY(5px)}}}
 @media(max-width:700px){#sk{right:auto;left:8px}#re{right:8px}#st{font-size:30px;top:10%}#chips{top:17%;gap:8px}.chip{font-size:15px;padding:7px 13px 8px;border-radius:15px}
 #week{top:15.5%;height:auto;grid-template-columns:minmax(0,1fr);gap:5px}.col{flex-direction:row;align-items:stretch;gap:5px;border-radius:12px;border-bottom:1px solid #ffffff2e;padding:4px 5px;min-height:70px}.col h3{width:32px;flex:none;align-self:center;font-size:14px}.op{flex:1;padding:5px 7px}.op b{font-size:13px;display:block}.op b i{float:right}.op span{font-size:13px;white-space:nowrap;overflow:hidden}.op.no span{display:none}.op p{font-size:13px}.op.no p{margin:0}#span{display:none}
-.trip{bottom:68px;width:calc(50vw - 14px);border-radius:18px}.trip:first-child{left:9px}.trip:last-child{right:9px}.pics{height:92px}.trip .in{padding:10px 12px 12px}.trip h3{font-size:21px;margin-bottom:6px}.trip ul{font-size:14px;gap:3px;margin-bottom:8px}.trip footer{display:block}.trip footer b{font-size:26px}.trip button{width:100%;margin-top:8px}
+#note{left:20px;right:20px;width:auto;top:44.5%;transform:none;font-size:18px;line-height:1.36}#note p{margin-bottom:.6em}#pick{gap:8px;margin-top:.9em}#pick button{flex:1 1 auto;padding:0 14px;min-height:46px;font-size:15px}#why{left:50%;transform:translateX(-50%);bottom:8px;border:0;background:none;text-decoration:underline}#photo{width:100%;bottom:57%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
 #ask{top:10%}#say{min-height:114px;font-size:16px}form{padding-left:18px}
 .pin span{white-space:normal;width:126px;text-align:center;font-size:14px;top:16px}.pin.l span,.pin.r span{left:-63px;right:auto;transform-origin:50% 0}}
 @media(prefers-reduced-motion:reduce){.pin.on *{animation-duration:.01s!important;animation-iteration-count:1!important}#say i{animation:none}}
@@ -83,9 +80,13 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 <div class="pin r" id="pc"><em></em><u></u><span>Area 52</span></div>
 <div class="pin l" id="pa"><em></em><u></u><span>The Cafe at the End of the Crater</span></div>
 <div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
-<section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="week"><div id="span">3 days off in Area 52, hotel is free</div></div>
-<div id="two"><article class="trip" tabindex="0" aria-label="Show the direct route"><div class="pics"><img src="cafe.jpg" alt="Small glass cafe on the edge of a giant crater" style="object-position:30% 60%"></div><div class="in"><h3>Fly direct</h3><ul><li>Tuesday 10:00</li><li>8 hours, bag included</li></ul><footer><b>$420</b><button type="button">Choose</button></footer></div></article>
-<article class="trip" tabindex="0" aria-label="Show the route through Area 52"><div class="pics d"><img src="hotel.jpg" alt="Hotel on the edge of a red canyon at dusk"><img src="room.jpg" alt="Hotel room with a canyon view"></div><div class="in"><h3>Stop in Area 52</h3><ul><li>Monday to Thursday</li><li>3 days off, hotel is free</li></ul><footer><div><b>$420</b><small>Same price</small></div><button type="button">Choose</button></footer></div></article></div>
+<section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="week"><div id="span">3 sols in Area 52, hotel is free</div></div>
+<div id="photo" aria-hidden="true"><img src="hotel.jpg" alt=""><img src="room.jpg" alt=""><img src="cafe.jpg" alt=""></div>
+<div id="note"><p>You wanted to get from Hotel California to the Cafe next week, and you wanted it to be fun. I found two good ways.</p>
+<p>You can <button class="lk" type="button">fly direct</button> on Tuesday for $420. A third of a sol and you’re there.</p>
+<p>Or pay $10 more, fly Middle East Mars Airlines on Monday and <button class="lk" type="button">stop in Area 52</button>.</p>
+<p>The stopover is free and <button class="lk ph" type="button">so is the hotel</button>. Stay 3 sols, then continue to the Cafe. I checked: no visa required.</p>
+<div id="pick"><button type="button">Fly direct, $420</button><button type="button">Stop in Area 52, $430</button></div></div>
 <button id="next" type="button">Show me the two</button>
 <button id="why" type="button">Why not the other 13?</button></section>
 <button id="re" type="button">Replay</button><button id="sk" type="button" hidden>Skip</button><p id="no" role="status"></p>
@@ -146,14 +147,14 @@ const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...l
  $('pb').classList.toggle('on',n>=ends[1]);$('pa').classList.toggle('on',n>=ends[3]);$('go').disabled=n<len;$('f').classList.toggle('rdy',n>=len)};
 // places on Mars: longitude, latitude in degrees
 const rad=Math.PI/180,home=-76*rad,spots=[['pa',-113,8],['pb',-40,-10],['pc',-77,44]];
-let rot=home-1.5,tilt=.1,vx=0,vy=0,held=false,free=false,scale=1,last=0;
+let CX=0,why=0,rot=home-1.5,tilt=.1,vx=0,vy=0,held=false,free=false,scale=1,last=0;
 const place=(W,H,R,cy)=>{for(const[id,lo,la]of spots){const f=lo*rad-rot,b=la*rad,x=Math.cos(b)*Math.sin(f),y=Math.sin(b),z=Math.cos(b)*Math.cos(f);
  const Y=Math.cos(tilt)*y-Math.sin(tilt)*z,Z=Math.sin(tilt)*y+Math.cos(tilt)*z,e=$(id);
- e.style.transform=`translate(${W/2+x*R*H}px,${H/2-(cy+Y*R)*H}px)`;e.style.opacity=Z>.12?1:0}};
+ e.style.transform=`translate(${W/2+(CX+x*R)*H}px,${H/2-(cy+Y*R)*H}px)`;e.style.opacity=Z>.12?1:0}};
 const vec=(lo,la)=>{const f=lo*rad,b=la*rad;return[Math.cos(b)*Math.sin(f),Math.sin(b),Math.cos(b)*Math.cos(f)]};
 const P=vec(-40,-10),Q=vec(-113,8),S52=vec(-77,44);
 const fx=$('fx'),g=fx.getContext('2d');
-const proj=(v,W,H,R,cy)=>{const c=Math.cos(rot),n=Math.sin(rot),x=v[0]*c-v[2]*n,z=v[0]*n+v[2]*c,Y=Math.cos(tilt)*v[1]-Math.sin(tilt)*z,q=Math.sin(tilt)*v[1]+Math.cos(tilt)*z;return[W/2+x*R*H,H/2-(cy+Y*R)*H,q>.05]};
+const proj=(v,W,H,R,cy)=>{const c=Math.cos(rot),n=Math.sin(rot),x=v[0]*c-v[2]*n,z=v[0]*n+v[2]*c,Y=Math.cos(tilt)*v[1]-Math.sin(tilt)*z,q=Math.sin(tilt)*v[1]+Math.cos(tilt)*z;return[W/2+(CX+x*R)*H,H/2-(cy+Y*R)*H,q>.05]};
 // Starship, nose up at angle 0, n = length in px, fire and heat from 0 to 1
 const ship=(x,y,a,n,fire=0,heat=0,al=1)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(a);g.scale(n,n);
  if(heat>0){const h=g.createRadialGradient(-.1,0,.05,-.1,0,.62);h.addColorStop(0,`rgba(140,255,235,${.75*heat})`);h.addColorStop(1,'rgba(70,220,210,0)');g.fillStyle=h;g.fillRect(-.8,-.7,1.4,1.4)}
@@ -189,16 +190,18 @@ const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;const A=pr
   g.fillStyle='#c4bbb4';g.font='400 15px "Barlow Semi Condensed",sans-serif';g.fillText(small,fx2,ey+20)}
  g.globalAlpha=1};
 // the week: day, time, price, length, why it is out ('' stays)
-const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],opts=[[0,'04:05',390,'8 h, direct','Leaves at 4 am'],[0,'09:30',420,'Via Area 52',''],[0,'10:20',310,'31 h, 3 stops','3 layovers'],[1,'08:30',980,'8 h, direct','Double the price'],[1,'10:00',420,'8 h, direct',''],[2,'09:00',340,'8 h, direct','No bag included'],[2,'12:15',360,'22 h, 1 stop','14 h on a plastic chair'],[3,'07:10',299,'8 h, direct','$180 of hidden fees'],[3,'21:00',365,'8 h, direct','You land in the dark'],[4,'13:45',415,'8 h, direct','Middle seats only'],[4,'18:30',405,'19 h, 1 stop','Long and not fun'],[5,'06:50',380,'11 h, 1 stop','40 min to change ships'],[5,'15:00',610,'8 h, direct','Dust storm that day'],[6,'16:00',350,'26 h, 2 stops','Change spaceports twice'],[6,'23:20',455,'8 h, direct','Lands after your week']];
+const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],opts=[[0,'04:05',390,'0.3 sol, direct','Leaves at 4 am'],[0,'09:30',430,'Via Area 52',''],[0,'10:20',310,'1.3 sols, 3 stops','3 layovers'],[1,'08:30',980,'0.3 sol, direct','Double the price'],[1,'10:00',420,'0.3 sol, direct',''],[2,'09:00',340,'0.3 sol, direct','No bag included'],[2,'12:15',360,'0.9 sol, 1 stop','Half a sol on a plastic chair'],[3,'07:10',299,'0.3 sol, direct','$180 of hidden fees'],[3,'21:00',365,'0.3 sol, direct','You land in the dark'],[4,'13:45',415,'0.3 sol, direct','Middle seats only'],[4,'18:30',405,'0.8 sol, 1 stop','Long and not fun'],[5,'06:50',380,'0.4 sol, 1 stop','40 min to change ships'],[5,'15:00',610,'0.3 sol, direct','Dust storm that day'],[6,'16:00',350,'1.1 sols, 2 stops','Change spaceports twice'],[6,'23:20',455,'0.3 sol, direct','Lands after your week']];
 $('week').insertAdjacentHTML('afterbegin',wk.map((d,i)=>`<div class="col"><h3>${d}</h3>${opts.filter(o=>o[0]===i).map(o=>`<div class="op">${o[4]?`<p>${o[4]}</p>`:''}<b>${o[1]}<i style="font-style:normal">$${o[2]}</i></b><span>${o[3]}</span></div>`).join('')}</div>`).join(''));
 $('chips').innerHTML=[['From',A0],['To',B0],['When','Next week'],['Mood','Fun']].map(([a,b])=>`<div class="chip"><small>${a}</small>${b}</div>`).join('');
-const chips=[...document.querySelectorAll('.chip')],cols=[...document.querySelectorAll('.col')],ops=[...document.querySelectorAll('.op')],big=[...document.querySelectorAll('.trip')];
+const chips=[...document.querySelectorAll('.chip')],cols=[...document.querySelectorAll('.col')],ops=[...document.querySelectorAll('.op')],big=[...document.querySelectorAll('.lk:not(.ph)')],pics=[...document.querySelectorAll('#photo img')];
 // seconds after the click
 const Tsat=3.1,Task=4,Tweek=6.2,Tfly=6.9,Tcut=10,GAP=.4,cuts=[0,7,3,12,10,5,2,8,14,6,11,9,13],Tspan=Tcut+cuts.length*GAP+.5,Thold=Tspan+1.8,Tmap=Thold+.1;
 const sites=[...Array(50)].map((_,i)=>({x:((i*.618034+.11)%1-.5)*.94,d:.014+.15*((i*.7548777+.3)%1)**1.5,o:i/50,l:[...Array(6)].map((_,j)=>[((i*7+j*13)%17/17-.5)*15,((i*5+j*11)%13/13-.5)*5,.7+((i+j*3)%5)/6])}));
 let waiting=false,goOn=false,p0=0,cutN=0,step=0,sel=0,selT=0,picked=false,fin=false,sky=0;
 const mid2=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 const say=x=>{if($('st').textContent!==x){$('st').textContent=x;if(!calm)$('st').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})}};
+const show=i=>{$('photo').classList.toggle('on',i>=0);if(i>=0)pics.forEach((p,j)=>p.classList.toggle('on',j===i))};
+let note0=0,beat=0;const words=[...document.querySelectorAll('#note p')].map(p=>{const out=[];for(const n of[...p.childNodes]){if(n.nodeType===3){for(const w of n.textContent.split(/(\s+)/)){if(!w)continue;if(/^\s/.test(w))p.insertBefore(document.createTextNode(' '),n);else{const e=document.createElement('span');e.textContent=w;p.insertBefore(e,n);out.push(e)}}n.remove()}else{const e=document.createElement('span');p.insertBefore(e,n);e.append(n);out.push(e)}}return out});
 const choose=(i,now=performance.now())=>{sel=i;selT=now;big.forEach((b,j)=>b.classList.toggle('sel',j===i));const c=$('pc');c.classList.remove('on');if(i)requestAnimationFrame(()=>c.classList.add('on'))};
 const plan=()=>{if(p0)return;$('sk').hidden=false;free=held=false;tilt=.1;rot=home;
  const bs=[...$('say').children],from=[1,3,5,7].map(i=>bs[i].getClientRects()[0]);
@@ -211,7 +214,7 @@ const satellite=(x,y,k)=>{g.save();g.translate(x,y);g.rotate(-.16);g.scale(k,k);
   g.strokeStyle='#93a6cc55';g.lineWidth=.8;g.beginPath();for(let i=0;i<=8;i++){const X=m*(20+i*10.5),f=i/8;g.moveTo(X,-9-6*f);g.lineTo(X,9+2*f)}g.moveTo(m*20,0);g.lineTo(m*104,-2);g.stroke();g.strokeStyle='#e9eefb';g.lineWidth=1;g.beginPath();g.moveTo(m*20,-9);g.lineTo(m*104,-15);g.stroke()}
  const b=g.createLinearGradient(0,-11,0,12);b.addColorStop(0,'#f3f4f6');b.addColorStop(.5,'#a3a9b3');b.addColorStop(1,'#3c414b');g.fillStyle=b;g.beginPath();g.moveTo(-20,-10);g.lineTo(20,-10);g.lineTo(17,11);g.lineTo(-17,11);g.fill();g.fillStyle='#20242b';g.fillRect(-12,-5,24,10);g.restore()};
 const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
- if(p>.35&&!fin)say(p<Tsat?'Reading your trip':p<Tweek?'Asking 50 booking sites':p<Tcut-.3?'15 options in your week':p<Tspan?'Why 13 of them are out':p<Tmap?'13 are out, 2 are good':'Same price. Which one?');
+ if(p>.35&&!fin)say(p<Tsat?'Reading your trip':p<Tweek?'Asking 50 booking sites':p<Tcut-.3?'15 options in your week':p<Tspan?'Why 13 of them are out':p<Tmap?'13 are out, 2 are good':'');
  const dim=1-seg(p,Tmap,Tmap+.8);
  // sites
  const XY=sites.map(s=>{const x=s.x*W/H,y=top-R+Math.sqrt(Math.max(0,R*R-x*x))-s.d;return[W/2+x*H,H/2-y*H]});
@@ -234,9 +237,10 @@ const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
  // out, with the reason; they stay on screen, dark
  while(cutN<cuts.length&&p>=Tcut+cutN*GAP){const c=ops[cuts[cutN++]];c.classList.add('no','hit');setTimeout(()=>c.classList.remove('hit'),calm?0:900)}
  if(step<2&&p>=Tspan){step=2;ops[1].classList.add('yes');ops[4].classList.add('yes');$('span').animate([{clipPath:'inset(0 100% 0 0 round 12px)'},{clipPath:'inset(0 0% 0 0 round 12px)'}],{duration:calm?1:1000,delay:calm?0:500,fill:'both',easing:'cubic-bezier(.5,0,.2,1)'})}
- if(step<3&&p>=Tmap){step=3;P0.classList.remove('wk');P0.classList.add('p4');document.body.classList.add('fin');$('sk').hidden=true;big.forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:calm?1:700,delay:calm?0:700+i*150,fill:'both',easing:'ease-out'}));choose(0,performance.now()+1000)}
- if(!fin&&p>=Tmap+1.9){fin=true}
- if(fin&&!picked&&!P0.classList.contains('why')&&p>Tmap+8.5){picked=true;choose(1)}};
+ if(step<3&&p>=Tmap){step=3;P0.classList.remove('wk');P0.classList.add('p4');document.body.classList.add('fin');$('sk').hidden=true;note0=p+(calm?0:1.1);beat=0;const at=[0,4.6,8.4,14.6];words.forEach((w,i)=>w.forEach((e,j)=>e.animate([{opacity:0},{opacity:1}],{duration:calm?1:420,delay:calm?0:(1.1+at[i]+j*.075)*1000,fill:'both'})));$('pick').animate([{opacity:0},{opacity:1}],{duration:calm?1:600,delay:calm?0:19300,fill:'both'});sel=-1}
+ // the words move the map and the pictures
+ if(step>=3){const n=p-note0,b=n<5.2?0:n<9.4?1:n<15.4?2:n<18.2?3:n<21.2?4:5;while(beat<b&&!picked){beat++;if(beat===1)choose(0);if(beat===2)choose(1);if(beat===3)show(0);if(beat===4)show(1);if(beat===5)show(-1)}}
+ if(!fin&&p>=Tmap+1.9){fin=true}};
 const hint=x=>{$('no').textContent=x;$('no').classList.add('on')};
 let t0=0,ready=false;
 function frame(now){
@@ -247,9 +251,9 @@ function frame(now){
  const z=ease(seg(t,3.6,7)),R1=A<.8?Math.min(.21,.42*A):.265,y1=A<.8?-.17:-.16;
  if(p0&&!calm&&step===2&&(now-p0)/1000>Thold&&!goOn){p0=now-Thold*1000;if(!waiting){waiting=true;$('next').classList.add('on')}}
  const p=p0?(calm?goOn?99:Thold:(now-p0)/1000):0,z3=ease(seg(p,Tmap,Tmap+1.8)),zz=ease(seg(p,2.1,4)),z2=zz*(1-z3),R2=A<.8?1.05:Math.max(1.1,1.7*A);
- const big3=W>1100,R3=big3?.275:Math.min(W<700?.2:.21,.4*A),y3=big3?-.105:W<700?.135:.12;
+ const big3=W>700,R3=big3?Math.min(.37,.215*A):Math.min(.165,.36*A),y3=big3?-.03:.235;CX=big3?.25*A*z3*(1-why):0;why+=(($('plan').classList.contains('why')?1:0)-why)*Math.min(1,dt*6);
  const Ra=mix(Math.exp(mix(Math.log(Math.max(3.1,1.8*A)),Math.log(R1),z)),R3,zz*z3),R=Math.exp(mix(Math.log(Ra),Math.log(R2),z2)),top=p>=Tmap?mix(A<.8?-.21:-.235,y3+R3,z3):mix(mix(-.045,y1+R1,z),A<.8?-.21:-.235,zz);
- gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,0,top-R);gl.uniform1f(U.R,R);
+ gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.c,CX,top-R);gl.uniform1f(U.R,R);
  scale=R*H;
  if(p0&&!free){rot=home;tilt=mix(.1,-.95,z2)}else if(!free)rot=calm?home:home-1.5*(1-ease(seg(t,2.5,8.5)))+.05*Math.sin(Math.max(0,t-8.5)*.35);
  else if(!held){rot+=vx*dt;tilt=Math.max(-1.1,Math.min(1.1,tilt+vy*dt));const k=Math.exp(-dt*1.6);vx*=k;vy*=k}
@@ -262,18 +266,20 @@ function frame(now){
  type(Math.floor(len*seg(t,7.6,11.4)));
  if(fx.width!==Math.round(W*D)||fx.height!==Math.round(H*D)){fx.width=Math.round(W*D);fx.height=Math.round(H*D)}
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
- place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||!sel)$('pc').style.opacity=0;
+ place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||sel<1)$('pc').style.opacity=0;
  flight(t-11.5,W,H,R,top-R,t>11.5?1-seg(p,0,.3):0);
- if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,v:2}),flight(f-5.6,W,H,R,top-R,1,S52,Q,{once:1,v:2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,v:1.6})}}
+ if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,v:2}),flight(f-5.6,W,H,R,top-R,1,S52,Q,{once:1,v:2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,v:1.6})}}
  if(t>12&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
 }
-const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
- for(const c of[...chips,...cols,...ops,...big,$('span')]){c.getAnimations().forEach(a=>a.cancel());c.classList.remove('no','hit','yes','sel')}
+const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;show(-1);$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
+ for(const c of[...chips,...cols,...ops,...big,...words.flat(),$('pick'),$('span')]){c.getAnimations().forEach(a=>a.cancel());c.classList.remove('no','hit','yes','sel')}
  t0=performance.now();free=held=false;tilt=.1;vx=vy=0;$('no').textContent='';$('no').classList.remove('on')};
 $('re').onclick=go;$('next').onclick=()=>{goOn=true;waiting=false;$('next').classList.remove('on')};
 $('sk').onclick=()=>{$('sk').hidden=true;p0=Math.min(p0,performance.now()-(Thold-.05)*1000);for(const c of[...chips,...cols,...ops])c.getAnimations().forEach(a=>a.finish())};
-big.forEach((b,i)=>{const f=e=>{picked=true;if(sel!==i||!e.target.closest('button'))choose(i);if(e.target.closest('button'))hint('Next page: the last popup')};b.onclick=f;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f(e)}}});
-$('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to the two trips':'Why not the other 13?';say(w?'Why 13 of them are out':'Same price. Which one?');if(!w)choose(sel)};
+big.forEach((b,i)=>b.onclick=()=>{picked=true;show(-1);choose(i)});let ph=0;document.querySelector('.ph').onclick=()=>{picked=true;const on=$('photo').classList.contains('on');if(!on)ph=0;else ph++;show(ph>1?-1:ph);if(ph>1)ph=0};
+[...$('pick').children].forEach((b,i)=>{b.onmouseenter=()=>{if(sel!==i){picked=true;show(-1);choose(i)}};b.onclick=()=>{picked=true;show(-1);if(sel!==i)choose(i);hint('Next page: the last popup')}});
+$('note').onclick=e=>{if(!e.target.closest('button'))for(const w of[...words.flat(),$('pick')])w.getAnimations().forEach(a=>a.finish())};
+$('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to the two trips':'Why not the other 13?';$('st').textContent=w?'Why 13 of them are out':'';if(!w&&sel>=0)choose(sel)};
 $('f').onsubmit=e=>{e.preventDefault();plan()};
 let px=0,py=0,pt=0;
 cv.onpointerdown=e=>{if(p0&&!fin||(performance.now()-t0)/1000<7&&!calm)return;held=free=true;vx=vy=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('no').classList.remove('on')};
