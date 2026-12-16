@@ -24,9 +24,9 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .pin{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .25s}
 .pin>*{position:absolute;opacity:0;transition:opacity .6s}.pin.on u,.pin.on span{opacity:1}.pin em{display:none}
 .pin u{left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30}
-.pin span{font:600 19px/1.2 'DM Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;top:-12px;text-shadow:0 0 6px #000,0 1px 3px #000}
+.pin span{font:600 20px/1.2 'DM Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;top:-31px;text-shadow:0 0 6px #000,0 1px 3px #000}
 .pin.l span{right:16px}.pin.r span{left:16px}
-.fin .pin span{top:13px;left:-110px;right:auto;width:220px;text-align:center;white-space:normal}
+.fin .pin span{top:11px;left:-120px;right:auto;width:240px;text-align:center;white-space:normal}
 #fx{pointer-events:none;z-index:2}.pin{z-index:3}#re,h1{z-index:4}
 #plan{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:3}#plan.on{visibility:visible}
 #st{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:clamp(30px,4vw,52px);padding:0 16px}
@@ -66,6 +66,7 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 #px{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer;z-index:1}
 #why{position:absolute;right:20px;bottom:18px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
 #next{position:absolute;left:50%;bottom:max(24px,5vh);transform:translate(-50%,16px);opacity:0;visibility:hidden;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:opacity .4s,transform .4s;white-space:nowrap}#next.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}#next:hover{background:#ffe9d6}
+.pin small{display:block;font:500 14px/1.35 'DM Sans',system-ui,sans-serif;color:#ffffffc4}.pin.l{text-align:right}.fin .pin{text-align:center}
 #tip{position:absolute;left:calc(100% + 16px);bottom:10px;background:#fff;color:#111;font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none}
 #tip:before{content:"";position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;background:#fff;transform:rotate(45deg);border-radius:2px}
 form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animation:nud 1.4s .8s ease-in-out infinite}form.rdy #go{animation:pl 1.8s .5s infinite}
@@ -79,7 +80,7 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 #week{top:18%;height:auto;grid-template-columns:minmax(0,1fr);gap:5px}.col{flex-direction:row;align-items:stretch;gap:5px;border-radius:12px;border-bottom:1px solid #ffffff2e;padding:4px 5px;min-height:70px}.col h3{width:32px;flex:none;align-self:center;font-size:14px}.op{flex:1;padding:5px 7px}.op b{font-size:13px;display:block}.op b i{float:right}.op span{font-size:13px;white-space:nowrap;overflow:hidden}.op.no span{display:none}.op p{font-size:13px}.op.no p{margin:0}#span{display:none}
 #opt{left:12px;right:12px;width:auto;top:43.5%;bottom:52px;transform:none;overflow-y:auto;align-content:start;gap:14px;padding-top:12px}.fl{padding:11px 13px 10px}.hd{gap:10px}.hd b{font-size:21px}.air{font-size:14px;line-height:1.2}.sg{margin-top:9px;gap:12px}.tg{margin-top:6px}.ph,.ph img{height:110px}#pop[open]{grid-template-columns:minmax(0,1fr)}#pi{height:130px;min-height:0}.pb{padding:22px 20px 20px}#pop h2{font-size:30px;margin-right:0}#pf{margin-top:18px}.pt{margin-top:18px;padding-top:16px}#px{background:#000a;border-radius:10px}#why{right:auto;left:50%;transform:translateX(-50%);bottom:4px;border:0;background:none;text-decoration:underline;padding:0}
 #ask{top:10%}#say{min-height:114px;font-size:16px}form{padding-left:18px}
-.pin span{white-space:normal;width:150px;text-align:center;font-size:15px;top:12px}.pin.l span,.pin.r span{left:-75px;right:auto}}
+.pin span{white-space:normal;width:150px;text-align:center;font-size:16px;top:10px}.pin.l span,.pin.r span{left:-75px;right:auto}}
 @media(prefers-reduced-motion:reduce){.pin.on *{animation-duration:.01s!important;animation-iteration-count:1!important}#say i{animation:none}}
 </style></head><body>
 <canvas id="c" aria-label="Mars, seen from orbit"></canvas>
@@ -87,9 +88,9 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 <h1 id="t">DeRoute</h1>
 <div id="ask"><h2>Where do you want to go today?</h2>
 <form id="f"><p id="say"></p><button id="go" aria-label="Plan it" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></button><span id="tip" aria-hidden="true">Click here</span></form></div>
-<div class="pin r" id="pc"><em></em><u></u><span>Area 52</span></div>
-<div class="pin l" id="pa"><em></em><u></u><span>The Cafe at the End of the Crater</span></div>
-<div class="pin r" id="pb"><em></em><u></u><span>Hotel California</span></div>
+<div class="pin r" id="pc"><em></em><u></u><span><small>Stopover</small>Area 52</span></div>
+<div class="pin l" id="pa"><em></em><u></u><span><small>Arrival</small>The Cafe at the End of the Crater</span></div>
+<div class="pin r" id="pb"><em></em><u></u><span><small>Departure</small>Hotel California</span></div>
 <section id="plan" aria-label="The agent at work"><h2 id="st" role="status"></h2><div id="chips"></div><div id="week"><div id="span">Found by DeRoute: stay 3 sols in Area 52, the hotel is free</div></div>
 <div id="opt"><article class="fl" tabindex="0"><div class="hd"><b>$420</b><span class="air">National Mars Airlines</span><button type="button" class="go2">Select</button></div>
 <div class="tg"><i>Direct</i><i>Bag included</i></div>
@@ -126,7 +127,7 @@ void main(){
  float d=(r-1.)*R;
  vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),m=n;float a=tilt;m.yz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.yz;
  float u=(atan(m.x,m.z)+rot)/6.28318+.5,ua=fract(u),ub=fract(u+.5)-.5;
- vec2 uv=vec2(fwidth(ua)<=fwidth(ub)?ua:ub,.5-asin(clamp(m.y,-1.,1.))/3.14159);
+ vec2 uv=vec2(fwidth(ua)<fwidth(ub)+.05?ua:ub,.5-asin(clamp(m.y,-1.,1.))/3.14159);
  vec3 k=texture2D(map,uv).rgb;
  if(r<1.){
   k=pow(k,vec3(1.22))*vec3(1.22,1.02,.88);
@@ -184,8 +185,8 @@ const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;const A=pr
  const hi=Math.min(R*H*.66,Math.hypot(B[0]-A[0],B[1]-A[1])*.74),at=k=>{const[u,v]=hop(k);return[mix(A[0],B[0],u),mix(A[1],B[1],u)-v*hi]};
  const run=Math.max(0,t-(o2.once?.1:.9))*(o2.once?9.1/(o2.d||5):.84),T=o2.once?Math.min(run,10.6):run%LOOP,k=T<1.2?.08*seg(T,0,1.2)**2:T<6?mix(.08,.77,(x=>x*x*(3-2*x)*.35+x*.65)(seg(T,1.2,6))):mix(.77,1,1-(1-seg(T,6,9))**2.1);
  const n=(W<700?50:78)*(o2.once?.72:1),out=1-seg(T,10.7,LOOP),p=at(k),e=at(Math.min(1,k+.01)),f=at(Math.max(0,k-.01)),dir=B[0]<A[0]?-1:1,tan=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
- const x=p[0],y=p[1]-n*.5*(T<1.2?1-.6*seg(T,.5,1.2):T>6.6?mix(.4,1,seg(T,6.6,8.8)):.4);
- const path=(a,b,dash,op)=>{g.setLineDash(dash);g.globalAlpha=al*op;g.beginPath();let on=false;for(let i=0;i<=90;i++){const q=i/90;if(q<a||q>b)continue;const[X,Y]=at(q);if(Math.hypot(X-x,Y-y)<n*.62){on=false;continue}on?g.lineTo(X,Y):g.moveTo(X,Y);on=true}g.stroke();g.setLineDash([])};
+ const x=p[0],y=p[1]-n*.5*(T<2.4?1-ease(seg(T,.6,2.2)):ease(seg(T,7.1,8.9)));
+ const path=(a,b,dash,op)=>{if(b<=a)return;g.setLineDash(dash);g.globalAlpha=al*op;g.beginPath();for(let i=0;i<=120;i++){const[X,Y]=at(a+(b-a)*i/120);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.setLineDash([])};
  g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=1.4;path(k,seg(t,0,1.2),[3,6],.6);g.lineWidth=2;path(0,k,[],out);
  // launch cloud and rings
  const c=seg(T,.1,1.6)*(1-seg(T,2.6,4));if(c>0){g.fillStyle='#8d8079';for(const[m,w]of[[-17,8],[-8,11],[2,13],[12,10],[20,6]]){g.globalAlpha=al*c*.95;g.beginPath();g.arc(A[0]+m*(.5+.5*c),A[1]-w*.25,w*c*(n/64),0,7);g.fill()}}
@@ -199,8 +200,7 @@ const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;const A=pr
  // labels with dotted leader lines, outside the planet
  if(W>=1000&&!o2.once)for(const[q,side,dy,when,big,small]of marks){const o=al*seg(T,when,when+.5)*out;if(o<=0)continue;const[X,Y]=at(q),ex=W/2+side*(R*H+34),ey=Y+dy,fx2=ex+side*150;
   g.globalAlpha=o*.65;g.lineWidth=1;g.strokeStyle='#fff';g.setLineDash([2,3]);g.beginPath();g.moveTo(fx2,ey);g.lineTo(ex,ey);g.lineTo(X+side*n*.5,Y);g.stroke();g.setLineDash([]);
-  g.globalAlpha=o;g.textAlign=side<0?'left':'right';g.fillStyle='#fff';g.font='600 17px "DM Sans",system-ui,sans-serif';g.fillText(big,fx2,ey-8);
-  g.fillStyle='#c4bbb4';g.font='400 15px "DM Sans",system-ui,sans-serif';g.fillText(small,fx2,ey+20)}
+  g.globalAlpha=o;g.textAlign=side<0?'left':'right';g.fillStyle='#fff';g.font='600 20px "DM Sans",system-ui,sans-serif';g.fillText(big,fx2,ey-9);g.globalAlpha=o*.75;g.font='500 14px "DM Sans",system-ui,sans-serif';g.fillText(small,fx2,ey+20)}
  if(W>=1000&&!o2.once){const A2=al*out*seg(T,.2,.7),v=hop(k)[1],sp=T<.3?0:Math.sin(Math.PI*Math.min(1,k*.96+.02))**.6*(1-seg(T,7.2,9)*.97)*seg(T,.3,1.6),X0=Math.max(24,W*.05);
   g.textAlign='left';[['Time','T+00:'+String(Math.floor(k*42)).padStart(2,'0')+':'+String(Math.floor(k*2520)%60).padStart(2,'0')],['Speed',Math.round(T>9?0:sp*12640).toLocaleString('en-US')+' km/h'],['Altitude',Math.round(v/.863*184)+' km']].forEach(([m,w],i)=>{const X=X0+i*146,Y=H-58;g.globalAlpha=A2*.65;g.fillStyle='#fff';g.font='500 14px "DM Sans",system-ui,sans-serif';g.fillText(m,X,Y);g.globalAlpha=A2;g.font='600 20px "DM Sans",system-ui,sans-serif';g.fillText(w,X,Y+25)})}
  g.globalAlpha=1};
