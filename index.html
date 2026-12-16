@@ -24,9 +24,9 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .pin{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .25s}
 .pin>*{position:absolute;opacity:0;transition:opacity .6s}.pin.on u,.pin.on span{opacity:1}.pin em{display:none}
 .pin u{left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30}
-.pin span{font:500 15px/1.2 'DM Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;top:-9px;text-shadow:0 0 6px #000,0 1px 3px #000}
+.pin span{font:600 19px/1.2 'DM Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;top:-12px;text-shadow:0 0 6px #000,0 1px 3px #000}
 .pin.l span{right:16px}.pin.r span{left:16px}
-.fin .pin span{top:13px;left:-80px;right:auto;width:160px;text-align:center;white-space:normal}
+.fin .pin span{top:13px;left:-90px;right:auto;width:180px;font-size:17px;text-align:center;white-space:normal}
 #fx{pointer-events:none;z-index:2}.pin{z-index:3}#re,h1{z-index:4}
 #plan{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:3}#plan.on{visibility:visible}
 #st{position:absolute;left:0;right:0;top:11%;text-align:center;font-size:clamp(30px,4vw,52px);padding:0 16px}
@@ -56,7 +56,8 @@ form{width:min(768px,100%);display:flex;align-items:flex-end;gap:12px;background
 .cd{display:flex;justify-content:space-between;font-size:13px;font-weight:600;line-height:1;margin-top:6px;color:#e9e3dd}
 .bg{position:absolute;left:14px;top:-11px;background:#fff;color:#000;font-weight:600;font-size:13px;line-height:1;padding:5px 10px;border-radius:6px}
 .mo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.9,.3,1),margin .45s}.mo{overflow:hidden;max-height:0;transition:max-height .5s cubic-bezier(.3,.9,.3,1),margin .5s}.sel .mo{max-height:260px;margin-top:14px}
-.ph{display:grid;grid-template-columns:1.2fr 1fr;gap:4px;height:150px;border-radius:8px;overflow:hidden}.ph img{width:100%;height:150px;object-fit:cover;display:block}.mo p{margin:10px 0 0;font-size:15px;line-height:1.4;color:#d9d3cd}.mo p b{color:#fff;font-weight:600}
+.ph{display:grid;grid-template-columns:1.2fr 1fr;gap:4px;height:150px;border-radius:8px;overflow:hidden}.ph img{width:100%;height:150px;object-fit:cover;display:block}.mo p{margin:10px 0 0;font-size:15px;line-height:1.4;color:#d9d3cd}.mo p b{color:#fff;font-weight:600}.mo a{color:#fff;text-underline-offset:3px}
+#look{position:fixed;z-index:6;right:20px;bottom:74px;display:flex;gap:6px;align-items:center;font-size:14px;color:#b9b4ae}#look span{margin-right:4px}#look button{min-height:44px;padding:0 14px;background:#000a;border:1px solid #ffffff55;border-radius:10px;color:#fff;font:600 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}#look .on{background:#fff;color:#000}.wk~#look{display:none}
 #why{position:absolute;right:20px;bottom:18px;visibility:hidden;pointer-events:auto;background:#1b1512e6;color:#fff;border:1px solid #ffffff3d;border-radius:99px;min-height:44px;padding:0 20px;font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}.p4 #why{visibility:visible}#why:hover{border-color:#fff}
 #next{position:absolute;left:50%;bottom:max(24px,5vh);transform:translate(-50%,16px);opacity:0;visibility:hidden;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:opacity .4s,transform .4s;white-space:nowrap}#next.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}#next:hover{background:#ffe9d6}
 #tip{position:absolute;left:calc(100% + 16px);bottom:10px;background:#fff;color:#111;font-weight:600;font-size:15px;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none}
@@ -70,9 +71,9 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 #tip{left:auto;right:4px;bottom:auto;top:calc(100% + 14px)}#tip:before{left:auto;right:18px;top:-5px;margin:0}@keyframes nud{50%{transform:translateY(5px)}}}
 @media(max-width:700px){#sk{right:auto;left:8px}#re{right:8px}#st{font-size:24px;top:9.5%;text-wrap:balance}#chips{top:19%;gap:8px}.chip{font-size:15px;padding:7px 13px 8px;border-radius:15px}
 #week{top:18%;height:auto;grid-template-columns:minmax(0,1fr);gap:5px}.col{flex-direction:row;align-items:stretch;gap:5px;border-radius:12px;border-bottom:1px solid #ffffff2e;padding:4px 5px;min-height:70px}.col h3{width:32px;flex:none;align-self:center;font-size:14px}.op{flex:1;padding:5px 7px}.op b{font-size:13px;display:block}.op b i{float:right}.op span{font-size:13px;white-space:nowrap;overflow:hidden}.op.no span{display:none}.op p{font-size:13px}.op.no p{margin:0}#span{display:none}
-#opt{left:12px;right:12px;width:auto;top:43.5%;bottom:52px;transform:none;overflow-y:auto;align-content:start;gap:14px;padding-top:12px}.fl{padding:11px 13px 10px}.hd{gap:10px}.hd b{font-size:21px}.air{font-size:14px;line-height:1.2}.sg{margin-top:9px;gap:12px}.tg{margin-top:6px}.ph,.ph img{height:110px}#why{right:auto;left:50%;transform:translateX(-50%);bottom:4px;border:0;background:none;text-decoration:underline;padding:0}
+#opt{left:12px;right:12px;width:auto;top:43.5%;bottom:52px;transform:none;overflow-y:auto;align-content:start;gap:14px;padding-top:12px}.fl{padding:11px 13px 10px}.hd{gap:10px}.hd b{font-size:21px}.air{font-size:14px;line-height:1.2}.sg{margin-top:9px;gap:12px}.tg{margin-top:6px}.ph,.ph img{height:110px}#look{right:8px;left:8px;bottom:52px;justify-content:center}#look span{display:none}.fin #look{top:64px;bottom:auto;justify-content:flex-end;display:none}#why{right:auto;left:50%;transform:translateX(-50%);bottom:4px;border:0;background:none;text-decoration:underline;padding:0}
 #ask{top:10%}#say{min-height:114px;font-size:16px}form{padding-left:18px}
-.pin span{white-space:normal;width:140px;text-align:center;font-size:13px;top:12px}.pin.l span,.pin.r span{left:-70px;right:auto}}
+.pin span{white-space:normal;width:150px;text-align:center;font-size:15px;top:12px}.pin.l span,.pin.r span{left:-75px;right:auto}}
 @media(prefers-reduced-motion:reduce){.pin.on *{animation-duration:.01s!important;animation-iteration-count:1!important}#say i{animation:none}}
 </style></head><body>
 <canvas id="c" aria-label="Mars, seen from orbit"></canvas>
@@ -90,9 +91,10 @@ form{position:relative}form.rdy #tip{opacity:1;transition:opacity .3s .5s;animat
 <div class="tg"><i>1 stop in Area 52</i><i>Bag included</i></div>
 <div class="sg"><div><b>09:30</b><small>Mon</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>0.5 sol</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br"><s></s><u class="gap"></u><s></s></div><div class="cd"><span>HCA</span><span>A52</span><span>CAF</span></div></div><div><b>21:30</b><small>Mon</small></div></div></article><article class="fl mine" tabindex="0"><span class="bg">Found by DeRoute</span><div class="hd"><b>$430</b><span class="air">Middle East Mars Airlines</span><button type="button" class="go2">Select</button></div>
 <div class="tg"><i>Free hotel, 3 sols</i><i>No visa</i><i>Same price</i></div>
-<div class="sg"><div><b>09:30</b><small>Mon</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>3.4 sols</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br st"><s></s><u><img src="hotel.jpg" alt=""></u><s></s></div><div class="cd"><span>HCA</span><span>A52, 3 sols</span><span>CAF</span></div></div><div><b>18:00</b><small>Thu</small></div></div><div class="mo"><div class="ph"><img src="hotel.jpg" alt="Hotel on the edge of a red canyon at dusk"><img src="room.jpg" alt="Hotel room with a canyon view"></div><p><b>None of the 50 servers showed this.</b> The airline has a stopover programme. DeRoute found it for you.</p></div></article></div>
+<div class="sg"><div><b>09:30</b><small>Mon</small></div><div class="mid"><div class="du"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg><span>3.4 sols</span><svg style="transform:scaleX(-1)" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20h18v1.800H3zM2.500 11.500l1.600-.5 2.300 1.700 4.600-1.500L6.500 4.500l2.100-.7 7.100 5.800 4.200-1.400c1-.3 2 .2 2.300 1 .2.800-.3 1.600-1.200 1.900L6 16z"/></svg></div><div class="br st"><s></s><u><img src="hotel.jpg" alt=""></u><s></s></div><div class="cd"><span>HCA</span><span>A52, 3 sols</span><span>CAF</span></div></div><div><b>18:00</b><small>Thu</small></div></div><div class="mo"><div class="ph"><img src="hotel.jpg" alt="Hotel on the edge of a red canyon at dusk"><img src="room.jpg" alt="Hotel room with a canyon view"></div><p><b>Found by DeRoute.</b> It’s the airline’s own stopover programme, and none of the 50 servers showed it. <a href="https://www.qatarairways.com/en-gb/offers/qatar-stopover.html" target="_blank" rel="noopener">See a real one on Earth: Qatar Airways</a></p></div></article></div>
 <button id="next" type="button">Show my options</button>
 <button id="why" type="button">Why not the other 13?</button></section>
+<div id="look"><span>Preview only</span><button type="button" class="on">Your photo</button><button type="button">First drawing</button></div>
 <button id="re" type="button">Replay</button><button id="sk" type="button" hidden>Skip</button><p id="no" role="status"></p>
 <script>{
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false});gl.getExtension('OES_standard_derivatives');const an=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -150,27 +152,48 @@ let typed=-1;
 const type=n=>{if(n===typed)return;typed=n;let k=n;$('say').replaceChildren(...line.map(([s,b])=>{const e=document.createElement(b?'b':'span');if(!b&&s!=='next week')e.className='d';e.textContent=s.slice(0,Math.max(0,k));k-=s.length;return e}),...(n<len?[document.createElement('i')]:[]));
  $('pb').classList.toggle('on',n>=ends[1]);$('pa').classList.toggle('on',n>=ends[3]);$('go').disabled=n<len;$('f').classList.toggle('rdy',n>=len)};
 // places on Mars: longitude, latitude in degrees
-const rad=Math.PI/180,home=-76*rad,spots=[['pa',-113,8],['pb',-40,-10],['pc',-77,44]];
+const rad=Math.PI/180,home=-76*rad,spots=[['pa',-124,6],['pb',-30,-14],['pc',-77,44]];
 let CX=0,why=0,rot=home-1.5,tilt=.1,vx=0,vy=0,held=false,free=false,scale=1,last=0;
 const place=(W,H,R,cy)=>{for(const[id,lo,la]of spots){const f=lo*rad-rot,b=la*rad,x=Math.cos(b)*Math.sin(f),y=Math.sin(b),z=Math.cos(b)*Math.cos(f);
  const Y=Math.cos(tilt)*y-Math.sin(tilt)*z,Z=Math.sin(tilt)*y+Math.cos(tilt)*z,e=$(id);
  e.style.transform=`translate(${W/2+(CX+x*R)*H}px,${H/2-(cy+Y*R)*H}px)`;e.style.opacity=Z>.12?1:0}};
 const vec=(lo,la)=>{const f=lo*rad,b=la*rad;return[Math.cos(b)*Math.sin(f),Math.sin(b),Math.cos(b)*Math.cos(f)]};
-const P=vec(-40,-10),Q=vec(-113,8),S52=vec(-77,44);
+const P=vec(-30,-14),Q=vec(-124,6),S52=vec(-77,44);
 const fx=$('fx'),g=fx.getContext('2d');
 const proj=(v,W,H,R,cy)=>{const c=Math.cos(rot),n=Math.sin(rot),x=v[0]*c-v[2]*n,z=v[0]*n+v[2]*c,Y=Math.cos(tilt)*v[1]-Math.sin(tilt)*z,q=Math.sin(tilt)*v[1]+Math.cos(tilt)*z;return[W/2+(CX+x*R)*H,H/2-(cy+Y*R)*H,q>.02||x*x+Y*Y>1]};
 // a trajectory: hairline arc over the planet, a point of light, and numbers like on a launch broadcast
 const spark=(x,y,k,al=1)=>{const q=g.createRadialGradient(x,y,0,x,y,11*k);q.addColorStop(0,'rgba(255,255,255,.9)');q.addColorStop(.25,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(255,255,255,0)');g.globalAlpha=al;g.fillStyle=q;g.fillRect(x-11*k,y-11*k,22*k,22*k);g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.1*k,0,7);g.fill()};
-const LOOP=9.5;
+const drawn=(x,y,a,n,fire=0,heat=0,al=1)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(a);g.scale(n,n);
+ if(heat>0){const h=g.createRadialGradient(-.1,0,.05,-.1,0,.62);h.addColorStop(0,`rgba(140,255,235,${.75*heat})`);h.addColorStop(1,'rgba(70,220,210,0)');g.fillStyle=h;g.fillRect(-.8,-.7,1.4,1.4)}
+ if(fire>0){const l=(.5+.12*Math.sin(performance.now()*.05))*fire,f=g.createLinearGradient(0,.48,0,.5+l);f.addColorStop(0,'#fff');f.addColorStop(.35,'#ffd9a0');f.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=f;g.beginPath();g.moveTo(-.075,.49);g.quadraticCurveTo(-.1,.5+l*.5,0,.5+l);g.quadraticCurveTo(.1,.5+l*.5,.075,.49);g.fill()}
+ g.fillStyle='#aab1ba';for(const m of[-1,1]){g.beginPath();g.moveTo(m*.09,-.33);g.lineTo(m*.185,-.2);g.lineTo(m*.185,-.13);g.lineTo(m*.1,-.16);g.fill();g.beginPath();g.moveTo(m*.1,.2);g.lineTo(m*.235,.37);g.lineTo(m*.235,.49);g.lineTo(m*.1,.49);g.fill()}
+ const b=g.createLinearGradient(-.11,0,.11,0);b.addColorStop(0,'#2a2d33');b.addColorStop(.2,'#34383f');b.addColorStop(.24,'#f2f4f6');b.addColorStop(.7,'#ffffff');b.addColorStop(1,'#c6ccd3');g.fillStyle=b;
+ g.beginPath();g.moveTo(0,-.5);g.bezierCurveTo(.07,-.44,.108,-.34,.11,-.22);g.lineTo(.11,.49);g.lineTo(-.11,.49);g.lineTo(-.11,-.22);g.bezierCurveTo(-.108,-.34,-.07,-.44,0,-.5);g.fill();g.restore()};
+const pic=new Image();pic.src='ship.png';let look=0;
+const flame=(n,f)=>{if(f<=0)return;const l=n*(.62+.07*Math.sin(performance.now()*.06))*f,w=n*.075,q=g.createLinearGradient(0,n*.48,0,n*.48+l);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.25,'rgba(255,214,160,.8)');q.addColorStop(.6,'rgba(255,140,80,.35)');q.addColorStop(1,'rgba(150,110,255,0)');g.fillStyle=q;g.beginPath();g.moveTo(-w,n*.485);g.bezierCurveTo(-w*1.3,n*.5+l*.4,-w*.3,n*.5+l*.9,0,n*.5+l);g.bezierCurveTo(w*.3,n*.5+l*.9,w*1.3,n*.5+l*.4,w,n*.485);g.fill()};
+const craft=(x,y,a,n,f,al)=>{if(al<=0)return;if(look||!pic.naturalWidth)return drawn(x,y,a,n,f,0,al);g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(a);flame(n,f);const w=n*pic.naturalWidth/pic.naturalHeight;g.drawImage(pic,-w/2,-n/2,w,n);g.restore()};
+const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
+// the profile of a launch diagram: straight up, long climb, over the top, steep fall, a kink, the last slide to the pad
+const prof=[[0,0],[.003,.1],[.035,.155],[.109,.221],[.163,.258],[.265,.318],[.395,.372],[.509,.401],[.623,.413],[.692,.407],[.734,.395],[.767,.374],[.809,.324],[.837,.269],[.857,.215],[.872,.169],[.905,.112],[.945,.07],[.985,.044],[1,.022],[1,0]];
+const path1=(()=>{const o=[];for(let i=0;i<prof.length-1;i++){const p=prof,a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];for(let t=0;t<1;t+=.125){const f=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t**3);o.push([f(0),Math.max(0,f(1))])}}o.push([1,0]);let L=0;const l=o.map((q,i)=>i?L+=Math.hypot(q[0]-o[i-1][0],q[1]-o[i-1][1]):0);return k=>{const w=k*L;let i=1;while(i<o.length-1&&l[i]<w)i++;const t=(w-l[i-1])/(l[i]-l[i-1]||1);return[mix(o[i-1][0],o[i][0],t),mix(o[i-1][1],o[i][1],t)]}})();
+const LOOP=14,marks=[[.05,1,66,.6,'Launch'],[.27,1,-34,2.6,'Ascent'],[.71,-1,-74,6.2,'Belly flop'],[.83,-1,-34,8.6,'Flip maneuver'],[.95,-1,78,9.9,'Landing burn']];
 const flight=(t,W,H,R,cy,al,from=P,to=Q,o2={})=>{if(al<=0||t<0)return;
- const N=90,T=o2.once?t:t%LOOP,D=o2.d||6.5,k=ease(seg(T,.5,D)),out=o2.once?1:1-seg(T,LOOP-.9,LOOP);
- const E=proj(from,W,H,R,cy),F=proj(to,W,H,R,cy);if(!E[2]||!F[2])return;const hi=Math.min(R*H*.85,Math.hypot(F[0]-E[0],F[1]-E[1])*.74);
- const pt=q=>{const w=1-q,u=.06*q*w*w+2.94*q*q*w+q**3;return[mix(E[0],F[0],u),mix(E[1],F[1],u)-3*q*w*hi,true]},pts=[];for(let i=0;i<=N;i++)pts.push(pt(i/N));
- g.lineCap='butt';g.lineJoin='round';const line=(a,b,w,f)=>{for(let i=Math.floor(a*N);i<b*N;i++){const A=pts[i],B=i+1>b*N?pt(b):pts[i+1];if(!A||!B||!A[2]||!B[2])continue;g.globalAlpha=f((i+1)/N);g.lineWidth=w;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke()}};
- g.strokeStyle='#fff';line(0,seg(t,0,1),1,()=>.3*al);line(0,k,1.6,q=>al*out*(.45+.55*Math.max(0,1-(k-q)*3.2)));
- const c=pt(k);if(c[2]&&k<1)spark(c[0],c[1],1,al*out*seg(T,.3,.6));
- if(W>=1000&&!o2.once){const a=al*out*seg(T,.4,.9),X=W/2+R*H+70,Y=H/2-cy*H-20,sp=Math.sin(Math.PI*Math.min(1,k*1.02))**.6,rows=[['Time','T+00:'+String(Math.floor(k*42)).padStart(2,'0')+':'+String(Math.floor(k*2520)%60).padStart(2,'0')],['Speed',Math.round(sp*12640).toLocaleString('en-US')+' km/h'],['Altitude',Math.round(Math.sin(Math.PI*k)*184)+' km']];
-  g.textAlign='left';rows.forEach(([n,v],i)=>{const y=Y+i*50;g.globalAlpha=a*.6;g.fillStyle='#fff';g.font='500 14px "DM Sans",system-ui,sans-serif';g.fillText(n,X,y);g.globalAlpha=a;g.font='600 22px "DM Sans",system-ui,sans-serif';g.fillText(v,X,y+22)})}
+ const E=proj(from,W,H,R,cy),F=proj(to,W,H,R,cy);if(!E[2]||!F[2])return;
+ const run=o2.once?t*(11.6/(o2.d||5)):t,T=o2.once?Math.min(run,11.6):run%LOOP,out=o2.once?1:1-seg(T,LOOP-1,LOOP),d=Math.hypot(F[0]-E[0],F[1]-E[1]),hi=Math.min(d*1.35,R*H*1.75),dir=F[0]<E[0]?-1:1;
+ const at=k=>{const[u,v]=path1(k);return[mix(E[0],F[0],u),mix(E[1],F[1],u)-v*hi]};
+ // slow lift off, fast climb, coast, fall, soft touchdown
+ const k=T<2.2?.1*seg(T,.5,2.2)**1.9:T<6?mix(.1,.6,(x=>x*.55+.45*x*x*(3-2*x))(seg(T,2.2,6))):T<9.2?mix(.6,.88,seg(T,6,9.2)):mix(.88,1,1-(1-seg(T,9.2,11.4))**2);
+ const n=(W<700?44:64)*(o2.once?.72:1),c=at(k),e=at(Math.min(1,k+.006)),f=at(Math.max(0,k-.006)),tan=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
+ let a=turn(0,tan,ease(seg(T,1.7,3)));a=turn(a,dir*1.42,ease(seg(T,5.2,6.6)));a=mix(a,0,ease(seg(T,8.5,9.7)));a-=dir*.2*Math.sin(Math.PI*seg(T,9.4,10.6));
+ const pad=T<3?1-seg(T,.6,3):seg(T,9.4,11.2),x=c[0],y=c[1]-n*.5*pad,fire=T<4.6?seg(T,.25,.6)*(1-seg(T,4,4.6)):seg(T,8.5,8.8)*(1-seg(T,11.2,11.5));
+ g.strokeStyle='#fff';g.lineCap='round';g.lineJoin='round';
+ const line=(p,q,w,op)=>{g.globalAlpha=op;g.lineWidth=w;g.beginPath();let on=false;for(let i=0;i<=160;i++){const z=p+(q-p)*i/160,[X,Y]=at(z);if(Math.hypot(X-x,Y-y)<n*.6){on=false;continue}on?g.lineTo(X,Y):g.moveTo(X,Y);on=true}g.stroke()};
+ if(k<1)line(k,seg(t,0,1),1,.3*al*out);line(0,k,1.8,al*out);
+ craft(x,y,a,n,fire,al*out*seg(t,.2,.6)*(o2.once?1:seg(T,0,.4)));
+ if(W>=1000&&!o2.once){
+  for(const[q,side,dy,when,nm]of marks){const o=al*out*seg(T,when,when+.5);if(o<=0)continue;const[X,Y]=at(q),ex=W/2+side*(R*H+34),ey=Y+dy,fx2=ex+side*150;g.strokeStyle='#fff';g.globalAlpha=o*.6;g.lineWidth=1;g.setLineDash([2,3]);g.beginPath();g.moveTo(fx2,ey);g.lineTo(ex,ey);g.lineTo(X+side*n*.42,Y);g.stroke();g.setLineDash([]);g.globalAlpha=o;g.textAlign=side<0?'left':'right';g.fillStyle='#fff';g.font='600 16px "DM Sans",system-ui,sans-serif';g.fillText(nm,fx2,ey-8)}
+  const A=al*out*seg(T,.2,.7),sp=T<.5?0:Math.sin(Math.PI*Math.min(1,k*.96+.02))**.6*(1-seg(T,9.2,11.4)*.96)*seg(T,.5,2),al2=path1(k)[1]/.413*184,X0=Math.max(24,W*.05);
+  g.textAlign='left';[['Time','T+00:'+String(Math.floor(k*42)).padStart(2,'0')+':'+String(Math.floor(k*2520)%60).padStart(2,'0')],['Speed',Math.round(T>11.4?0:sp*12640).toLocaleString('en-US')+' km/h'],['Altitude',Math.round(al2)+' km']].forEach(([m,v],i)=>{const X=X0+i*128,Y=H-58;g.globalAlpha=A*.65;g.fillStyle='#fff';g.font='500 14px "DM Sans",system-ui,sans-serif';g.fillText(m,X,Y);g.globalAlpha=A;g.font='600 20px "DM Sans",system-ui,sans-serif';g.fillText(v,X,Y+25)})}
  g.globalAlpha=1};
 // the week: day, time, price, length, why it is out ('' stays)
 const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],opts=[[0,'04:05',390,'0.3 sol, direct','Leaves at 4 am'],[0,'09:30',430,'Via Area 52',''],[0,'10:20',310,'1.3 sols, 3 stops','3 layovers'],[1,'08:30',980,'0.3 sol, direct','Double the price'],[1,'10:00',420,'0.3 sol, direct',''],[2,'09:00',340,'0.3 sol, direct','No bag included'],[2,'12:15',360,'0.9 sol, 1 stop','Half a sol on a plastic chair'],[3,'07:10',299,'0.3 sol, direct','$180 of hidden fees'],[3,'21:00',365,'0.3 sol, direct','You land in the dark'],[4,'13:45',415,'0.3 sol, direct','Middle seats only'],[4,'18:30',405,'0.8 sol, 1 stop','Long and not fun'],[5,'06:50',380,'0.4 sol, 1 stop','40 min to change ships'],[5,'15:00',610,'0.3 sol, direct','Dust storm that day'],[6,'16:00',350,'1.1 sols, 2 stops','Change spaceports twice'],[6,'23:20',455,'0.3 sol, direct','Lands after your week']];
@@ -220,7 +243,7 @@ const work=(p,W,H,R,top)=>{const P0=$('plan'),small=W<700;
  while(cutN<cuts.length&&p>=Tcut+cutN*GAP){const c=ops[cuts[cutN++]];c.classList.add('no','hit');setTimeout(()=>c.classList.remove('hit'),calm?0:900)}
  if(step<2&&p>=Tspan){step=2;ops[1].classList.add('yes');ops[4].classList.add('yes');$('span').animate([{clipPath:'inset(0 100% 0 0 round 12px)'},{clipPath:'inset(0 0% 0 0 round 12px)'}],{duration:calm?1:1000,delay:calm?0:500,fill:'both',easing:'cubic-bezier(.5,0,.2,1)'})}
  if(step<3&&p>=Tmap){step=3;P0.classList.remove('wk');P0.classList.add('p4');document.body.classList.add('fin');$('sk').hidden=true;sel=-1;big.forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:calm?1:700,delay:calm?0:1300+i*220,fill:'both',easing:'ease-out'}))}
- if(step>=3&&!picked){if(sel<0&&p>Tmap+2.4)choose(0);else if(sel===0&&p>Tmap+5.8)choose(1);else if(sel===1&&p>Tmap+10.4)choose(2)}
+ if(step>=3&&!picked){if(sel<0&&p>Tmap+2.4)choose(0);else if(sel===0&&p>Tmap+8)choose(1);else if(sel===1&&p>Tmap+17)choose(2)}
  if(!fin&&p>=Tmap+1.9){fin=true}};
 const hint=x=>{$('no').textContent=x;$('no').classList.add('on')};
 let t0=0,ready=false;
@@ -249,7 +272,7 @@ function frame(now){
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  place(W,H,R,top-R);const on=!p0?1:p>=Tmap?z3>.9&&!$('plan').classList.contains('why'):0;if(!on)for(const[id]of spots)$(id).style.opacity=0;else if(!p0||sel<1)$('pc').style.opacity=0;
  flight(t-11.5,W,H,R,top-R,t>11.5?1-seg(p,0,.3):0);
- if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:2.6}),flight(f-(sel>1?3.6:2.4),W,H,R,top-R,1,S52,Q,{once:1,d:2.6})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:3})}}
+ if(p0){work(p,W,H,R,top);if(on&&z3>=1){const f=(now-selT)/1000;sel<0?0:sel?(flight(f,W,H,R,top-R,1,P,S52,{once:1,d:4.2}),flight(f-(sel>1?5.2:4.3),W,H,R,top-R,1,S52,Q,{once:1,d:4.2})):flight(f,W,H,R,top-R,1,P,Q,{once:1,d:5})}}
  if(t>12&&!free&&!p0&&!$('no').textContent)hint('Drag Mars to spin it');
 }
 const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=sel=0;picked=fin=false;$('plan').classList.remove('on','wk','p4','why');document.body.classList.remove('fin');$('f').classList.remove('sp');$('sk').hidden=true;$('why').textContent='Why not the other 13?';$('pc').classList.remove('on');
@@ -258,6 +281,7 @@ const go=()=>{waiting=goOn=false;$('next').classList.remove('on');p0=cutN=step=s
 $('re').onclick=go;$('next').onclick=()=>{goOn=true;waiting=false;$('next').classList.remove('on')};
 $('sk').onclick=()=>{$('sk').hidden=true;p0=Math.min(p0,performance.now()-(Thold-.05)*1000);for(const c of[...chips,...cols,...ops])c.getAnimations().forEach(a=>a.finish())};
 big.forEach((b,i)=>{const f=()=>{picked=true;if(sel!==i)choose(i)};b.onclick=e=>{f();if(e.target.closest('button'))hint('Next page: the last popup')};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f()}}});
+const lks=[...$('look').querySelectorAll('button')];lks.forEach((b,i)=>b.onclick=()=>{look=i;lks.forEach(x=>x.classList.toggle('on',x===b))});
 $('why').onclick=()=>{const w=$('plan').classList.toggle('why');$('why').textContent=w?'Back to my options':'Why not the other 13?';if(!w&&sel>=0)choose(sel)};
 $('f').onsubmit=e=>{e.preventDefault();plan()};
 let px=0,py=0,pt=0;
